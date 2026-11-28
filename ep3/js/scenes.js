@@ -6,10 +6,10 @@
  *   → content warning [계속] (= G.audio.unlock()) → earphone test (bell.small 270° → 90°: [들려요] · [스피커예요] (audioMode
  *   'speaker') · [안 들려요] / 8 s → sound card [다시 듣기] [소리 없이 할게요]) → [시작] = unlock + G.audio.prepare() +
  *   introDone + G.e3.seriesStart() + G.clock.start() → '지난 이야기' (cb.E only — 4 lines on black, 3.2 s each, tap = next,
- *   [건너뛰기] → recapShown) → M0 cold open B01: M0 · 2 s black · amb.fridge 2.0 · amb.clock 4.0 · breath.jimin 6.0 ·
- *   breath.kongi + amb.air + amb.apt 8.0 · G.room.eye({view:'r3_door', fadeMs:1200}) 9.0 (resume: the 8 s version) ·
- *   director start · sched 'flow:momLine1' (M0 + 40 s) — first 270° view or that sched → 엄마 first line (cb.A / neutral) +
- *   chair.creak = momLine1 (B02) → +4 s → (calSeen0 or +15 s) · 엄마 taps 1 · 2 · then the caption line.
+ *   [건너뛰기] → recapShown) → M0 cold open B01: M0 · 1.6 s black · amb.fridge 1.6 · amb.clock 2.8 · breath.jimin 4.0 ·
+ *   breath.kongi + amb.air + amb.apt 5.2 · G.room.eye({view:'r3_door', fadeMs:1200}) 6.2 (resume: the 5 s version) ·
+ *   director start · sched 'flow:momLine1' (M0 + 12 s) — first 270° view or that sched → 엄마 first line (cb.A / neutral) +
+ *   chair.creak = momLine1 (B02) → +4 s → (calSeen0 or +8 s) · 엄마 taps 1 · 2 · then the caption line.
  * Pause menu ⏸ (hook 'pause:open'): G.clock.pause() + bus 'pause' {open:true}; close → G.clock.resume().
  * Also defines G.flow — the private helper set the other flow files (call · ending · hook · main) share: card play through
  *   core G.cards (fallback renderer for partial builds), chip ask, eye view through room G.room.eye (fallback layer), timers.
@@ -233,6 +233,18 @@
   Object.assign(FL, { el, T, safe, flag, setFlag, E, cb, vget, vset, flv, pm, pmOf, running, wait, sleep, waitFor, cue, sub, amb, unlock, mark,
     sfxTap, scr, img, STR, prep, sched, scene, removeScene, saveSettings });
 
+  /* decorative glyphs (inline SVG — shapes only, aria-hidden; no words) */
+  const SVG = {
+    orn: '<svg viewBox="0 0 120 12" aria-hidden="true"><path d="M2 6H50M70 6H118" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".55"/><path d="M60 1.5 64.5 6 60 10.5 55.5 6Z" fill="currentColor"/><circle cx="46" cy="6" r="1.3" fill="currentColor" opacity=".7"/><circle cx="74" cy="6" r="1.3" fill="currentColor" opacity=".7"/></svg>',
+    swash: '<svg viewBox="0 0 160 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9C30 4 58 11 84 7S136 3 157 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    warn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6 21.2 19.4a1 1 0 0 1-.87 1.5H3.67a1 1 0 0 1-.87-1.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9.6v4.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.15" fill="currentColor"/></svg>',
+    phones: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 29v-5a15 15 0 0 1 30 0v5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="6" y="27" width="9" height="14" rx="4" fill="currentColor"/><rect x="33" y="27" width="9" height="14" rx="4" fill="currentColor"/></svg>',
+    arcs: '<svg viewBox="0 0 120 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><g class="fl3-ear-arc l"><path d="M22 18a20 20 0 0 0 0 24"/><path d="M12 11a30 30 0 0 0 0 38" opacity=".55"/></g><g class="fl3-ear-arc r"><path d="M98 18a20 20 0 0 1 0 24"/><path d="M108 11a30 30 0 0 1 0 38" opacity=".55"/></g></g></svg>',
+    wave: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></g></svg>',
+    bellOff: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5h12l-1.4-2.2V10a4.6 4.6 0 0 0-9.2 0v4.3Z"/><path d="M10 19a2.1 2.1 0 0 0 4 0"/><path d="M4 4l16 16" opacity=".8"/></g></svg>',
+  };
+  function glyph(cls, key) { return el('span.' + cls, { 'aria-hidden': 'true', html: SVG[key] }); }
+
   /* in-scene confirm (system dialogs sit under the z-200 scenes, so the title draws its own) */
   function confirmBox(host, text, buttons) {
     return new Promise((res) => {
@@ -259,8 +271,10 @@
     const replay = !!v0.replay, committed = !!v0.committed, recanonDone = !!(v0.fl && v0.fl.recanonDone);
     const nameLine = T(d.name || '{N를} 위한 방탈출! 3');
     const cut = nameLine.lastIndexOf(' 위한 ');
+    // the episode digit gets its own span (same text — typographic weight only)
+    const emPart = (s) => { const m = String(s).match(/^(.*\S)(\s+)(\d+)$/); return m ? el('em', null, m[1], m[2], el('span.fl3-t-num', null, m[3])) : el('em', null, s); };
     const nameNode = cut > 0
-      ? el('h1.fl3-t-name', null, nameLine.slice(0, cut + 3), el('br'), el('em', null, nameLine.slice(cut + 4)))
+      ? el('h1.fl3-t-name', null, el('span.fl3-t-l1', null, nameLine.slice(0, cut + 3)), el('br'), emPart(nameLine.slice(cut + 4)))
       : el('h1.fl3-t-name', null, nameLine);
     const btns = el('div.fl3-t-btns');
     const smalls = el('div.fl3-t-smalls');
@@ -277,9 +291,10 @@
     const src = img('t3_title');
     if (src) bg.style.backgroundImage = `url("${src}")`;
     titleEl = scene('fl3-title', { 'aria-label': nameLine });
-    titleEl.append(bg, el('div.fl3-t-in', null,
+    titleEl.append(bg, el('div.fl3-t-glow', { 'aria-hidden': 'true' }), el('div.fl3-t-dust', { 'aria-hidden': 'true' }), el('div.fl3-t-in', null,
+      glyph('fl3-t-orn', 'orn'),
       nameNode,
-      el('div.fl3-t-sub', null, d.sub || '엄마의 번호'),
+      el('div.fl3-t-sub', null, el('span.fl3-t-subt', null, d.sub || '엄마의 번호'), glyph('fl3-t-swash', 'swash')),
       btns,
       smalls));
     // `다른 이야기` — gate.js owns the link; a stand-in only if it drew nothing
@@ -356,7 +371,7 @@
     const w = C().warn || [];
     preEl = scene('fl3-pre');
     preEl.appendChild(el('div.fl3-pre-in', null,
-      el('div.fl3-warn', null, el('p', null, w[0] || '')),
+      el('div.fl3-warn', null, glyph('fl3-warn-ic', 'warn'), el('p', null, w[0] || '')),
       el('button.fl3-btn.primary.wide', { 'data-qa': 'warn.ok', onclick: () => { unlock(); sfxTap(); earTest(); } }, w[w.length - 1] || '계속')));
   };
 
@@ -364,14 +379,19 @@
     if (!preEl) preEl = scene('fl3-pre');
     preEl.innerHTML = '';
     const d = C().ear || {};
-    const okB = el('button.fl3-ear-ok', { 'data-qa': 'ear.ok' }, d.ok || '들려요');
+    const okB = el('button.fl3-ear-ok', { 'data-qa': 'ear.ok' }, glyph('fl3-ear-okic', 'wave'), el('span.fl3-ear-okt', null, d.ok || '들려요'));
     const spk = el('button.fl3-small', { 'data-qa': 'ear.speaker' }, d.speaker || '스피커예요');
     const none = el('button.fl3-small', { 'data-qa': 'ear.none' }, d.none || '안 들려요');
     const start = el('button.fl3-btn.primary.wide', { 'data-qa': 'ear.start', disabled: true }, d.start || '시작');
     const wave = el('div.fl3-ear-wave', { 'aria-hidden': 'true' }, el('i.l'), el('i.c'), el('i.r'));
     const guide = el('div.fl3-ear-guide', { 'aria-live': 'polite' }, d.line || '종소리를 들어 보세요.');
+    // the 🎧 of the head line is drawn as the headphone disc above it (same line, the glyph becomes a drawing)
+    const head = String(d.head || '');
+    const headTxt = head.replace(/^\s*🎧\s*/u, '');
+    const disc = el('div.fl3-ear-disc', { 'aria-hidden': 'true' }, el('span.fl3-ear-arcs', { html: SVG.arcs }), glyph('fl3-ear-phones', 'phones'));
     const inner = el('div.fl3-pre-in.fl3-ear', null,
-      el('div.fl3-ear-head', null, d.head || ''),
+      disc,
+      el('div.fl3-ear-head', headTxt !== head ? { 'aria-label': head } : null, headTxt),
       guide,
       wave, okB,
       el('div.fl3-ear-alt', null, spk, none),
@@ -411,6 +431,7 @@
       if (cardUp() || done || !preEl) return;
       const close = () => { if (card) card.remove(); card = null; };
       card = el('div.fl3-confirm', { role: 'dialog' }, el('div.fl3-confirm-in', null,
+        glyph('fl3-confirm-ic', 'bellOff'),
         el('p', null, T(d.soundCard || '{$soundCard}')),
         el('div.fl3-confirm-btns', null,
           el('button.fl3-btn', { 'data-qa': 'ear.retry', onclick: () => { sfxTap(); close(); unlock(); setTimeout(() => bell(), 500); } }, d.retry || '다시 듣기'),
@@ -501,14 +522,15 @@
       safe(() => G.notebook && G.notebook.show && G.notebook.show(false));
       const black = opts.black || scene('fl3-black');
       black.classList.add('in');
+      black.classList.add('fl3-cold');   // visual only: the hallway slowly 'appears' as the eyes adjust (ep3.css)
       const resume = !!opts.resume || flag('M0');
       if (!flag('M0')) setFlag('M0');
       safe(() => G.director && G.director.start && G.director.start());
       ensureMomSched();
       safe(() => G.call && G.call.arm && G.call.arm());
       safe(() => A().setYaw && A().setYaw(0));
-      // sound first — one layer every 2 s (§3.1 · §6.2 B01); resume = the shortened 8 s version (§3.22)
-      const L = resume ? [0.8, 1.9, 3.0, 4.1, 5.2, 6.8] : [2.0, 4.0, 6.0, 8.0, 9.0, 0];
+      // sound first — one layer every ~1.2 s (§3.1 · §6.2 B01, shortened); resume = the shortened 5 s version (§3.22)
+      const L = resume ? [0.6, 1.4, 2.2, 3.0, 4.0, 5.2] : [1.6, 2.8, 4.0, 5.2, 6.2, 0];
       let t = 0;
       const at = async (sec) => { await wait((sec - t) * 1000); t = sec; return my === gen; };
       if (!(await at(L[0]))) return;
@@ -522,7 +544,7 @@
       amb('breath.kongi', true, { fade: 1.5 }); amb('amb.air', true, { fade: 1.5 }); amb('amb.apt', true, { fade: 1.5 });
       if (!resume) sub('S17b', { az: 30 });
       if (!(await at(L[4]))) return;
-      // 9.0 s — the 0° eye view fades in (03:20 grading · the table lamp at 270° is the only warm light)
+      // 6.2 s — the 0° eye view fades in (03:20 grading · the table lamp at 270° is the only warm light)
       eyeApi = FL.eye({ view: 'r3_door', fadeMs: resume ? 900 : 1200, spots: true });
       if (!resume) mark('B01');
       removeScene(black, resume ? 900 : 1400);
@@ -538,8 +560,8 @@
   function ensureMomSched() {
     if (flag('momLine1') || !flag('M0')) return;
     const sc = sched(), t0 = pmOf('M0');
-    if (!sc || t0 == null) { const left = Math.max(0, (t0 == null ? pm() : t0) + 40000 - pm()); wait(left).then(() => firstLine()); return; }
-    if (!safe(() => sc.has('flow:momLine1'), false)) safe(() => sc.at(t0 + 40000, 'flow:momLine1'));
+    if (!sc || t0 == null) { const left = Math.max(0, (t0 == null ? pm() : t0) + 12000 - pm()); wait(left).then(() => firstLine()); return; }
+    if (!safe(() => sc.has('flow:momLine1'), false)) safe(() => sc.at(t0 + 12000, 'flow:momLine1'));
   }
   async function firstLine() {
     if (flag('momLine1') || momBusy || preroll() || !flag('M0')) return;
@@ -555,8 +577,8 @@
         { id: 'flow:m0', onStep: (s) => { if (s && s.id === 'momFirst') setFlag('momLine1'); } });
       setFlag('momLine1');
       if (my !== momGen) return;
-      // the third line once the calendar was seen, or 15 s later
-      await waitFor(() => flag('calSeen0') || my !== momGen, 15000);
+      // the third line once the calendar was seen, or 8 s later
+      await waitFor(() => flag('calSeen0') || my !== momGen, 8000);
       if (my !== momGen || preroll()) return;
       await FL.play([{ id: 'momThen2', who: '엄마', text: then[1] }], { id: 'flow:m0' });
       momLineDone = true;
