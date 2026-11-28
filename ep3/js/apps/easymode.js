@@ -68,6 +68,11 @@
     spk: '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
     mute: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M4 4l16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
     person: '<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4.2" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="currentColor"/></svg>',
+    /* recents direction glyphs (display only) */
+    dIn: '<svg viewBox="0 0 24 24"><path d="M17.5 6.5l-11 11M6.5 9v8.5H15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    dOut: '<svg viewBox="0 0 24 24"><path d="M6.5 17.5l11-11M9 6.5h8.5V15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    dMiss: '<svg viewBox="0 0 24 24"><path d="M4 8l6.5 6.5L15 10M15 10v4.5M15 10h-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
   };
   const iconFor = (id) => {
     const I = G.ICONS || {};
@@ -325,10 +330,12 @@
     return Promise.resolve(null);
   }
   E._dial = dial;
+  /* initials get a warm hue picked deterministically from the contact (display only) */
+  const hueOf = (s) => { let h = 0; Array.from(String(s)).forEach((ch) => { h = (h * 31 + ch.codePointAt(0)) >>> 0; }); return h % 6; };
   function avatarNode(c, cls) {
     const box = el('span.ez3-av' + (cls ? '.' + cls : ''));
     const src = c && c.id === 'sea' && c.avatar ? img(c.avatar) : '';           // E3: only 세아 💛 is a photo, the rest initial circles
-    const initial = () => { box.innerHTML = ''; box.classList.add('ini'); box.textContent = Array.from(T((c && c.name) || ''))[0] || ''; };
+    const initial = () => { box.innerHTML = ''; box.classList.add('ini', 'hue' + hueOf((c && (c.id || c.name)) || '')); box.textContent = Array.from(T((c && c.name) || ''))[0] || ''; };
     if (src) { const im = el('img', { src, alt: '' }); im.onerror = () => initial(); box.appendChild(im); } else initial();
     return box;
   }
@@ -415,19 +422,21 @@
     const rows = recents(D().recentDays || 30);
     const L = dialData().recentLabel || {};
     const list = el('div.ez3-recents');
-    let lastD = null, i = 0;
+    let lastD = null, i = 0, grp = null;
     rows.forEach((r) => {
-      if (r.d !== lastD) { lastD = r.d; list.appendChild(el('div.ez3-rhead', null, fmtDate(r.d))); }
+      if (r.d !== lastD) { lastD = r.d; list.appendChild(el('div.ez3-rhead', null, fmtDate(r.d))); grp = el('div.ez3-rgroup'); list.appendChild(grp); }
       const dirL = T(L[r.dir] || '');
       const name = T(r.name || (contactById(r.who) || {}).name || r.number || '');
       const row = el('button.ez3-rrow' + (r.dir === 'missed' ? '.missed' : ''), { 'data-qa': 'easy.recent.row:' + i, dataset: r.row ? { row: r.row } : {} },
+        el('span.ez3-rdir', { 'aria-hidden': 'true', html: r.dir === 'missed' ? SV.dMiss : r.dir === 'out' ? SV.dOut : SV.dIn }),
         el('span.ez3-rmain', null, el('b.ez3-rname', null, name), el('span.ez3-rsub', null, [dirL, durText(r)].filter(Boolean).join('  '))),
         el('span.ez3-rtime', null, fmt12(r.hm)),
         r.rec ? el('span.ez3-rrec', { 'aria-label': '녹음', html: SV.mic }) : null);
       row.addEventListener('click', () => { sfx('tap'); rowSheet(name, r.who || r.number || r.n || ''); });
-      list.appendChild(row);
+      grp.appendChild(row);
       i++;
     });
+    if (!rows.length) list.appendChild(el('div.ez3-empty', { 'aria-hidden': 'true' }, el('span', { html: SV.clock })));
     pane.appendChild(list);
   }
   function rowSheet(name, target) {
@@ -699,6 +708,12 @@
     if (inited) return; inited = true;
     applyScale();
     if (G.bus) {
+      G.bus.on('lock:unlock', () => {                                       // calm staggered entrance of the easy home as the lock lifts (visual only)
+        const h = document.getElementById('home');
+        if (!h || !E.on() || reduced() || !h.classList.contains('ez3-home')) return;
+        h.classList.remove('ez3-enter'); void h.offsetWidth; h.classList.add('ez3-enter');
+        setTimeout(() => h.classList.remove('ez3-enter'), 1000);
+      });
       G.bus.on('state:load', () => applyScale());
       G.bus.on('state:reset', () => applyScale());
       G.bus.on('settings', () => applyScale());
