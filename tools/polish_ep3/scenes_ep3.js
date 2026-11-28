@@ -101,6 +101,16 @@ exports.groups = [
   ] },
 
   /* ---------------- the ending side: tail cards, chips, 06:00, credits, check card, hook ---------------- */
+  /* ---------------- shell extras (D1): call-screen variants · 설정 search / DND log · notifications in the panel ---------------- */
+  { id: 'shell', query: 'jump=M2', setup: async (H) => { await H.cards(15000); await H.sleep(1500); await H.home(); }, steps: [
+    { name: 'call_talk', run: async (H, shot) => { await H.home(); await H.ev(() => { window.__c = window.G.phone.callScreen({ name: '세아 💛', kind: 'talk', avatar: 'avatar_sea', script: async (api) => { await api.wait(600); api.connect(); await api.card({ who: '세아', text: '엄마, 나야.' }); await api.card('…'); await api.wait(60000); } }); }); await H.sleep(3800); await shot(); await H.tapIf('call.btn:speaker', 800, 300); await shot('speaker'); await H.tapIf('call.end', 800, 1600); } },
+    { name: 'call_big', run: async (H, shot) => { await H.home(); await H.ev(() => { window.G.phone.callScreen({ name: '세아 💛', number: '010-0592-1163', kind: 'cell', big: true, script: async (api) => { await api.wait(800); await api.card('신호가 갑니다.'); await api.wait(60000); } }); }); await H.sleep(3000); await shot(); await H.tapIf('call.end', 800, 1600); } },
+    { name: 'call_emerg', run: async (H, shot) => { await H.home(); await H.ev(() => { window.G.phone.callScreen({ name: '112', kind: 'emergency', script: async (api) => { await api.wait(60000); } }); }); await H.sleep(1500); await shot(); await H.tapIf('call.end', 800, 1600); } },
+    { name: 'settings_search', run: async (H, shot) => { await H.app('settings'); await H.tap('settings.search', { after: 900 }); await shot('recent'); await H.ev(() => window.haru.type('방해')); await H.sleep(700); await shot(); } },
+    { name: 'settings_dndlog', run: async (H, shot) => { await H.app('settings'); await H.tap('settings.row:notif', { after: 900 }); await H.tap('settings.row:dnd', { after: 900 }); await H.tap('settings.row:dnd.log', { after: 1100 }); await shot(); } },
+    { name: 'notifs', run: async (H, shot) => { await H.home(); await H.ev(() => window.haru.time(12)); const t0 = Date.now(); while (Date.now() - t0 < 40000 && !(await H.count('banner:N01'))) await H.sleep(400); await H.ev(() => window.haru.time(1)); await H.sleep(500); await shot('banner'); await H.sleep(6000); await H.ev(() => { const s = document.getElementById('statusbar'); if (s) s.click(); }); await H.sleep(900); await shot(); await H.page.keyboard.press('Escape'); await H.sleep(500); await shot('home_badge'); } },
+  ] },
+
   { id: 'late', query: 'jump=END', steps: [
     { name: 'tail', run: async (H, shot) => {
       const seen = {}; const t0 = Date.now();
