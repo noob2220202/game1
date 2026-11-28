@@ -100,6 +100,25 @@ exports.groups = [
     { name: 'notebook', run: async (H, shot) => { await H.home(); await H.tap('nb.fab', { after: 900 }); await shot(); await H.tapIf('nb.close', 800, 500); } },
   ] },
 
+  /* ---------------- media apps on the standard phone, deeper screens (owner: media polish) ---------------- */
+  { id: 'md3', query: 'jump=M2', setup: async (H) => { await H.cards(15000); await H.sleep(1500); await H.home(); }, steps: [
+    { name: 'gallery', run: async (H, shot) => { await H.app('gallery'); await H.sleep(500); await shot(); await scrollApp(H, 1400); await H.sleep(500); await shot('scrolled'); } },
+    { name: 'albums', run: async (H, shot) => { await H.tap('gallery.tab:albums', { after: 900 }); await shot(); } },
+    { name: 'shared', run: async (H, shot) => { await H.tap('gallery.album:shared', { after: 1200 }); await shot(); } },
+    { name: 'members', run: async (H, shot) => { await H.tap('gallery.avatars', { after: 1000 }); await shot(); await H.tap('gallery.member:sea', { after: 1000 }); await shot('detail'); await H.back(); await H.back(); } },
+    { name: 'menu', run: async (H, shot) => { await H.tap('gallery.more', { after: 800 }); await shot(); await H.tap('gallery.activity', { after: 1000 }); await shot('activity'); await H.tap('gallery.act:4', { after: 1000 }); await shot('deleted'); await H.back(); await H.back(); } },
+    { name: 'albuminfo', run: async (H, shot) => { await H.tap('gallery.more', { after: 800 }); await H.tap('gallery.albuminfo', { after: 1000 }); await shot(); await H.back(); } },
+    { name: 'viewer', run: async (H, shot) => { await H.tap('gallery.photo:0317', { after: 1300 }); await shot(); await H.tap('viewer.info', { after: 900 }); await shot('info'); await H.tap('viewer.info', { after: 600 }); } },
+    { name: 'calendar', run: async (H, shot) => { await H.app('calendar'); await shot(); await tapFirst(H, 'cal.event:', 1000); await shot('event'); await H.back(); await H.tap('cal.prev', { after: 600 }); await shot('dec'); } },
+    { name: 'clock', run: async (H, shot) => { await H.app('clock'); await shot(); await H.tap('clock.tab:world', { after: 800 }); await shot('world'); await H.tap('clock.tab:sw', { after: 800 }); await shot('sw'); await H.tap('clock.tab:timer', { after: 800 }); await shot('timer'); await H.tap('clock.tab:alarm', { after: 600 }); await tapFirst(H, 'clock.alarm:', 900); await shot('detail'); } },
+    { name: 'mail', run: async (H, shot) => { await H.home(); await H.tap('home.folder', { after: 900 }); await H.tap('home.app:mail', { after: 1200 }); await shot(); await H.tap('mail.item:shop', { after: 1000 }); await shot('view'); } },
+    { name: 'moim', run: async (H, shot) => { await H.app('moim'); await shot(); await H.tap('moim.post:p0123', { after: 1000 }); await shot('post'); } },
+    { name: 'files', run: async (H, shot) => { await H.home(); await H.tap('home.folder', { after: 900 }); await H.tap('home.app:files', { after: 1200 }); await shot(); } },
+    { name: 'weather', run: async (H, shot) => { await H.home(); await H.tap('home.folder', { after: 900 }); await H.tap('home.app:weather', { after: 1200 }); await shot(); } },
+    { name: 'browser', run: async (H, shot) => { await H.home(); await H.tap('home.folder', { after: 900 }); await H.tap('home.app:browser', { after: 1200 }); await shot(); await H.tap('browser.menu', { after: 700 }); await H.tap('browser.history', { after: 900 }); await shot('history'); await H.back(); await H.tap('browser.search', { after: 900 }); await H.ev(() => window.haru.type('해솔빌')); await H.sleep(400); await H.page.keyboard.press('Enter'); await H.sleep(1000); await shot('results'); await H.tapIf('browser.result:0', 1200, 1000); await shot('article'); } },
+    { name: 'memo', run: async (H, shot) => { await H.home(); await H.tap('home.folder', { after: 900 }); await H.tap('home.app:memo', { after: 1200 }); await shot(); } },
+  ] },
+
   /* ---------------- the ending side: tail cards, chips, 06:00, credits, check card, hook ---------------- */
   { id: 'late', query: 'jump=END', steps: [
     { name: 'tail', run: async (H, shot) => {
