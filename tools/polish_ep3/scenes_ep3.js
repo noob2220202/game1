@@ -14,6 +14,9 @@ exports.groups = [
     { name: 'm0', run: async (H, shot) => { await H.tap('ear.start', { after: 3500 }); await H.tapIf('recap.skip', 800, 1200); await H.waitFor('room.eye', 20000); await H.sleep(2500); await shot('view1'); await H.page.keyboard.press('ArrowLeft'); await H.sleep(1800); await shot('view2'); await H.page.keyboard.press('ArrowRight'); await H.page.keyboard.press('ArrowRight'); await H.sleep(1800); await shot('view3'); } },
     { name: 'pause', run: async (H, shot) => { await H.tap('pause.btn', { after: 1000 }); await shot(); await H.tapIf('pause.resume', 800, 600); } },
   ] },
+  { id: 'title2', query: 'jump=M1', steps: [
+    { name: 'title_continue', run: async (H, shot) => { await H.sleep(2500); await H.page.goto(H.page.url().replace(/[?&]jump=[A-Za-z0-9]+/, '')); await H.sleep(2200); await H.waitFor('title.continue', 15000); await shot(); } },
+  ] },
   { id: 'ring', query: 'jump=M0', steps: [
     { name: 'ring', run: async (H, shot) => {
       await H.ev(() => window.haru.time('03:32')); await H.ev(() => window.haru.time(6));
@@ -22,6 +25,7 @@ exports.groups = [
   ] },
   { id: 'lock', query: 'jump=M1', steps: [
     { name: 'lock', run: async (H, shot) => { await H.cards(20000); await H.waitFor('lock.surface', 15000); await H.sleep(1200); await shot(); } },
+    { name: 'emerg', run: async (H, shot) => { await H.tap('lock.emergency', { after: 1000 }); await shot(); } },
   ] },
 
   /* ---------------- easy-mode phone (mom's) ---------------- */
@@ -41,6 +45,9 @@ exports.groups = [
     { name: 'camera', run: async (H, shot) => { await H.home(); await H.tap('easy.tile:camera', { after: 1800 }); await shot(); } },
     { name: 'settings', run: async (H, shot) => { await H.home(); await H.tap('easy.tile:settings', { after: 1200 }); await shot(); } },
     { name: 'calendar', run: async (H, shot) => { await H.home(); await H.tap('easy.date', { after: 1400 }); await shot(); } },
+    { name: 'search', run: async (H, shot) => { await H.home(); await H.tap('easy.tile:settings', { after: 1000 }); await H.tap('settings.search', { after: 900 }); await H.ev(() => window.haru.type('녹음')); await H.sleep(600); await shot(); await H.tapIf('settings.result:0', 1500, 1100); await shot('gate'); } },
+    { name: 'display_easy', run: async (H, shot) => { await H.home(); await H.tap('easy.tile:settings', { after: 1000 }); await H.tap('settings.row:display', { after: 900 }); await shot('display'); await H.tapIf('settings.row:display.font', 1500, 900); await shot('font'); await H.back(); await H.tapIf('settings.row:display.easy', 1500, 900); await shot('easy'); } },
+    { name: 'lock_emerg', run: async (H, shot) => { /* lock screen is only shown once — covered by group lock */ } },
   ] },
 
   /* ---------------- the player's standard phone (after M2: easy mode off) ---------------- */
@@ -55,7 +62,7 @@ exports.groups = [
     { name: 'rec_list', run: async (H, shot) => { await H.tap('phone.menu.rec', { after: 1100 }); await shot(); } },
     { name: 'rec_player', run: async (H, shot) => { await H.tap('rec.item:sea0333', { after: 1300 }); await shot(); } },
     { name: 'rec_more', run: async (H, shot) => { await H.tap('rec.more', { after: 800 }); await shot(); } },
-    { name: 'rec_text', run: async (H, shot) => { await H.tap('rec.more.text', { after: 1400 }); await shot(); } },
+    { name: 'rec_text', run: async (H, shot) => { await H.tap('rec.more.text', { after: 1200 }); await shot('loading'); await H.waitFor('rec.line:1', 20000).catch(() => {}); await H.sleep(1500); await shot(); } },
     { name: 'blocked_calls', run: async (H, shot) => { await H.home(); await H.app('phone'); await H.tap('phone.menu', { after: 700 }); await H.tap('phone.menu.block', { after: 1100 }); await shot('menu'); await H.tap('block.calls', { after: 1100 }); await shot(); } },
     { name: 'blocked_msgs', run: async (H, shot) => { await H.back(); await H.tapIf('block.msgs', 1500, 1100); await shot(); } },
     { name: 'sms_list', run: async (H, shot) => { await H.app('sms'); await shot(); } },
@@ -80,6 +87,15 @@ exports.groups = [
     { name: 'voicerec', run: async (H, shot) => { await H.home(); await H.tap('home.folder', { after: 900 }); await H.tap('home.app:voicerec', { after: 1200 }); await shot(); } },
     { name: 'files', run: async (H, shot) => { await H.home(); await H.tap('home.folder', { after: 900 }); await H.tap('home.app:files', { after: 1200 }); await shot(); } },
     { name: 'weather', run: async (H, shot) => { await H.home(); await H.tap('home.folder', { after: 900 }); await H.tap('home.app:weather', { after: 1200 }); await shot(); } },
+    { name: 'rec_item_more', run: async (H, shot) => { await H.home(); await H.app('phone'); await H.tap('phone.menu', { after: 700 }); await H.tap('phone.menu.rec', { after: 1100 }); await H.tap('rec.item.more:sea0333', { after: 900 }); await shot(); await H.page.keyboard.press('Escape'); await H.sleep(400); } },
+    { name: 'call_screen', run: async (H, shot) => { await H.home(); await H.app('phone'); for (const d of ['0', '1', '0']) await H.tapIf('dial.key:' + d, 800, 150); await H.tapIf('dial.call', 1200, 1800); await shot(); await H.tapIf('call.end', 1500, 900); } },
+    { name: 'contact', run: async (H, shot) => { await H.home(); await H.app('phone'); await H.tap('phone.tab:contacts', { after: 900 }); await tapFirst(H, 'phone.contact:', 1000); await shot(); } },
+    { name: 'call_detail', run: async (H, shot) => { await H.home(); await H.app('phone'); await H.tap('phone.tab:recent', { after: 900 }); await tapFirst(H, 'phone.recent.info:', 1000); await shot(); } },
+    { name: 'sms_menu', run: async (H, shot) => { await H.home(); await H.app('sms'); await H.tap('sms.menu', { after: 800 }); await shot(); await H.page.keyboard.press('Escape'); await H.sleep(300); } },
+    { name: 'banner', run: async (H, shot) => { await H.home(); await H.ev(() => window.haru.time(12)); const t0 = Date.now(); while (Date.now() - t0 < 40000 && !(await H.count('banner:N01'))) await H.sleep(400); await H.ev(() => window.haru.time(1)); await H.sleep(500); await shot(); } },
+    { name: 'notif_panel', run: async (H, shot) => { await H.ev(() => { const s = document.getElementById('statusbar'); if (s) s.click(); }); await H.sleep(900); await shot(); await H.page.keyboard.press('Escape'); await H.sleep(500); } },
+    { name: 'pause', run: async (H, shot) => { await H.home(); await H.tap('statusbar.pause', { after: 1000 }); await shot(); await H.tapIf('pause.resume', 800, 600); } },
+    { name: 'show_card', run: async (H, shot) => { await H.home(); await H.app('phone'); await H.tap('phone.menu', { after: 700 }); await H.tap('phone.menu.block', { after: 1100 }); await H.tap('block.calls', { after: 1100 }); await shot('btn'); await H.tapIf('show.btn', 1500, 1800); await shot('card'); await H.cards(25000); } },
     { name: 'camera', run: async (H, shot) => { await H.app('camera'); await H.sleep(1500); await shot(); } },
     { name: 'notebook', run: async (H, shot) => { await H.home(); await H.tap('nb.fab', { after: 900 }); await shot(); await H.tapIf('nb.close', 800, 500); } },
   ] },
@@ -98,6 +114,7 @@ exports.groups = [
         if (k.hook) { if (!seen.hook) { seen.hook = 1; await H.sleep(1500); await shot('hook'); } break; }
         if (k.check) { if (!seen.check) { seen.check = 1; await H.sleep(900); await shot('check'); } await H.tapIf('check.continue', 1500, 800); continue; }
         if (k.credits) { if (!seen.credits) { seen.credits = 1; await H.sleep(2500); await shot('credits'); } await H.tapIf('credits.skip', 1500, 800); continue; }
+        if (await H.ev(() => !!document.querySelector('.fl3-credits')) && !seen.cred2) { seen.cred2 = 1; await H.sleep(3500); await shot('credits2'); }
         if (k.endNext) { if (!seen.endNext) { seen.endNext = 1; await H.sleep(1200); await shot('0600'); } await H.tapIf('end.next', 1500, 800); continue; }
         if (k.chips) {
           const q = await first(H, 'chip.opt:');
