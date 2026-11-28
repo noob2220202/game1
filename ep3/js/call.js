@@ -1,7 +1,7 @@
 /* =========================================================
  * ep3/js/call.js (flow) — `call` · M1 03:33 set piece B03 · B04 · B05 · B06 (DESIGN_EP3 §3.1 · §4.1.3 · §4.1.4 · §6.2 03:33
  * ledger · §2.1 M1 · §3.22 · ARCH_EP3 §5.13 · §5.20 · §8.2 #11).
- *   sched 'call:pre' at max(pm(M0) + 90 000, pm(momLine1) + 25 000) → t −20 preroll (clock 03:32 · B03: phone.flip / cb.A
+ *   sched 'call:pre' at max(pm(M0) + 60 000, pm(momLine1) + 22 000) → t −7 preroll (clock 03:32 · B03: phone.flip / cb.A
  *   glass.set + situation card · eye hotspots off until the handover) → t 0 = M1 + callRing (clock 03:33 via the M1 row) +
  *   G.audio.vibrate('ring3') ONCE (audio drops it when 덜 무섭게) + ring.talk · buzz.table · S01 → 0.4 kongi.sniff → 1.2 eye
  *   c3_phone_ring + E9 easy ring screen (G.easy.ringScreen, phase 'ring') → (card clears ≈2.5 · rings 2–4 over no text) → 4.8 chair → 6.0 callAnswered · ring stops · card ·
@@ -86,7 +86,7 @@
     const t0 = pmOf('M0');
     if (t0 == null) return null;
     const ml = pmOf('momLine1');
-    return Math.max(t0 + 90000, ml != null ? ml + 25000 : 0);
+    return Math.max(t0 + 60000, ml != null ? ml + 22000 : 0);     // polish 2026-11-28: was M0 + 90 s / momLine1 + 25 s (the maker found the wait too long)
   }
   let fbTimer = null;
   CL.arm = function () {
@@ -142,7 +142,7 @@
       if (A) cue('glass.set', { src: 'momPhone' });
       else { cue('phone.flip', { src: 'momPhone' }); roomSet('phoneGlow', 'ceil'); }
       play([{ who: null, text: typeof c.pre === 'function' ? c.pre(cb) : c.pre, tap: false, gapMs: 4200 }], { id: 'call:0333' });
-      let t = -20;
+      let t = -7;                                                  // polish 2026-11-28: the preroll was 20 s (t −20); the card + the first ring now come within 7 s
       const to = async (x) => { await wait((x - t) * 1000); t = x; return ok(); };
       if (!(await to(0))) return;
       // t 0 — the first ring = M1 (clock 03:33)
