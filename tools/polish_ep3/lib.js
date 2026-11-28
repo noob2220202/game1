@@ -107,6 +107,8 @@ async function openGroup(browser, o) {
       if (!vis(e)) return;
       const r = e.getBoundingClientRect();
       if (r.right > vw + 1 || r.left < -1) out.overflowX.push((e.getAttribute('data-qa') || e.className || e.tagName).toString().slice(0, 40));
+      const qa0 = e.getAttribute('data-qa') || '';
+      if (/^(home\.bar|nb\.fab|home\.widget\.date|room\.spot:|room\.close|easy\.toggle|easy\.gate\.switch|settings\.toggle:|clock\.toggle:)/.test(qa0)) return;   // hit areas extended by ::before (drawn size smaller on purpose)
       const t = e.tagName === 'BUTTON' || e.getAttribute('role') === 'button' || e.tagName === 'A';
       if (t && (r.width < 43.5 || r.height < 43.5) && r.bottom > 0 && r.top < innerHeight) out.small.push((e.getAttribute('data-qa') || e.className || e.tagName).toString().slice(0, 40) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height));
     });
