@@ -13,7 +13,7 @@
   --e3-brown-500: #946645; --e3-brown-600: #7a5236; --e3-brown-700: #5a3d29; --e3-brown-800: #3a2a1e; --e3-brown-900: #241a12;
   /* paper + ink (easy phone, light surfaces) */
   --e3-cream: #f4efe6; --e3-paper: #fbf8f3; --e3-paper-2: #fffaf2; --e3-sand: #efe7da; --e3-sand-2: #e2d6c3;
-  --e3-ink: #1d1a16; --e3-ink-2: #4a4036; --e3-ink-3: #6f665b; --e3-ink-4: #9a9087; --e3-line: rgba(60, 45, 25, .10); --e3-line-2: rgba(60, 45, 25, .16);
+  --e3-ink: #1d1a16; --e3-ink-2: #4a4036; --e3-ink-3: #6f665b; --e3-ink-4: #857a6f; --e3-line: rgba(60, 45, 25, .10); --e3-line-2: rgba(60, 45, 25, .16);
   /* night (dark surfaces) */
   --e3-night: #0d0b09; --e3-night-2: #16120f; --e3-night-3: #221b15; --e3-night-line: rgba(255, 236, 205, .10);
   /* signal colours (phone semantics — never used for hints) */

@@ -474,3 +474,8 @@ body.ep3 .md2-memo-card:active { transform: scale(.985); background: #f6efe4 !im
   .md3-alb, .md3-mem, .md3-act-r, .md3-mp, .md3-cal-d > span, .md2-cal-ev, .md3-viewer .md2-hbtn, body.ep3 .md2-clk .md2-alarm, body.ep3 .md2-br-pill, body.ep3 .md2-memo-card { transition: none !important; }
   .md3-mp:active, .md3-viewer .md2-hbtn:active, .md2-cal-ev:active, body.ep3 .md2-clk .md2-alarm:active, body.ep3 .md2-br-pill:active, body.ep3 .md2-memo-card:active { transform: none !important; }
 }
+
+/* polish round 2: the mail screen's body was plain white under the warm card list */
+.so2-ml.md3-ml .sv-body { background: transparent; }
+/* polish round 2: the ⓘ sheet's key labels (올린 사람 · 봄) were too dim on the dark panel */
+.md2-panel.dark.md3-info .md2-pi-k { color: #b9ad9f; }

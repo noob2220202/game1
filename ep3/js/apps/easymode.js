@@ -331,7 +331,11 @@
   }
   E._dial = dial;
   /* initials get a warm hue picked deterministically from the contact (display only) */
-  const hueOf = (s) => { let h = 0; Array.from(String(s)).forEach((ch) => { h = (h * 31 + ch.codePointAt(0)) >>> 0; }); return h % 6; };
+  const hueOf = (s) => {                                       // the easy contact order (data/easy.js) spreads the 6 hues evenly; a hash only for ids outside it
+    const order = (D().contacts || []), i = order.indexOf(s);
+    if (i >= 0) return i % 6;
+    let h = 0; Array.from(String(s)).forEach((ch) => { h = (h * 31 + ch.codePointAt(0)) >>> 0; }); return h % 6;
+  };
   function avatarNode(c, cls) {
     const box = el('span.ez3-av' + (cls ? '.' + cls : ''));
     const src = c && c.id === 'sea' && c.avatar ? img(c.avatar) : '';           // E3: only 세아 💛 is a photo, the rest initial circles

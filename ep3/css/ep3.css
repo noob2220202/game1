@@ -183,7 +183,7 @@ body.reduce-flash .fl3-black.fl3-cold::before { animation: none; opacity: .10; }
 .fl3-prows { display: flex; flex-direction: column; padding: 2px 14px; border-radius: var(--e3-r-md, 18px); background: var(--fl3-card); border: 1px solid var(--fl3-edge); box-shadow: var(--fl3-hi), 0 10px 30px rgba(0, 0, 0, .35); }
 .fl3-prow { display: flex; align-items: center; justify-content: space-between; gap: 8px 10px; flex-wrap: wrap; min-height: 60px; padding: 8px 0; border-bottom: 1px solid rgba(255, 228, 190, .07); }
 .fl3-prow:last-child { border-bottom: 0; }
-.fl3-prow .fl3-pnote { flex-basis: 100%; margin: -2px 0 2px; font-size: calc(11.5px * var(--ts, 1)); line-height: 1.6; color: #82786d; word-break: keep-all; }
+.fl3-prow .fl3-pnote { flex-basis: 100%; margin: -2px 0 2px; font-size: calc(11.5px * var(--ts, 1)); line-height: 1.6; color: #a89d90; word-break: keep-all; }
 .fl3-plabel { font-size: calc(14.5px * var(--ts, 1)); font-weight: 500; color: #e3d9cc; white-space: nowrap; }
 .fl3-seg { display: flex; gap: 2px; margin-left: auto; padding: 3px; border-radius: 14px; background: rgba(0, 0, 0, .38); border: 1px solid rgba(255, 228, 190, .08); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .45); }
 .fl3-seg button { min-height: 44px; min-width: 48px; padding: 0 12px; border-radius: 11px; font-size: calc(13px * var(--ts, 1)); color: #a1968a; white-space: nowrap; transition: transform .18s ease; }

@@ -229,9 +229,9 @@ body.ep3 .sht-grab { background: rgba(60, 45, 25, .18); }
 .sh3-wcap { font-size: calc(13px * var(--ts)); color: #555; text-align: center; word-break: keep-all; }
 /* warm accent where the system blue was only decorative (switch on · slider fill · chosen segment / radio · `켜짐`-style subs);
    every control of a kind changes alike — red / blue stay where they mean something (links, the live DND log row) */
-body.ep3 .sh2-toggle.on { background: linear-gradient(180deg, #d29a5e, #b87b42); }
+body.ep3 .sh2-toggle.on { background: linear-gradient(180deg, #4b9a69, #2e7d4f); }   /* polish round 2: sage = the easy phone's accent (was amber) */
 body.ep3 .sh2-toggle::after { box-shadow: 0 2px 5px rgba(60, 35, 10, .26); }
-body.ep3 .sl-fill { background: linear-gradient(90deg, #d7a066, #c08246); }
+body.ep3 .sl-fill { background: linear-gradient(90deg, #4f9f73, #3f8a5c); }
 body.ep3 .qp-bright .sh2-slider .sl-fill { background: #f1e5d4; }
 body.ep3 .sl-knob { box-shadow: 0 0 0 .5px rgba(60, 40, 20, .08), 0 1px 5px rgba(60, 35, 10, .3); }
 body.ep3 .sh2-ts button.on, body.ep3 .ts-seg button.on { background: linear-gradient(180deg, #c98d52, #ad6f38); color: #fffaf2; }
@@ -307,3 +307,13 @@ body.ep3 .sh2-row.on .sh2-s { color: #a56a37; }
 @keyframes ez3-doorglow { 0%, 100% { opacity: .3; } 50% { opacity: .85; } }
 @media (prefers-reduced-motion: reduce) { .rm3-spot[data-id="srdoor"]::before { animation: none; opacity: .4; } }
 .rm3-debug .rm3-spot[data-id="srdoor"]::before { display: none; }
+
+/* ---------------- polish round 2 — consistency (settings paper · search header gutter) ---------------- */
+/* the standard settings tree was the last cool-grey surface: warm paper + ivory groups (easy mode keeps its own, more specific `#screen.ez3-on` rules) */
+body.ep3 .sh2-st { background: #f6f1e8 !important; }
+body.ep3 .sh2-st > .sv-head, body.ep3 .sh2-st-search { background: #f6f1e8; }
+body.ep3 .sh2-st .sh2-group { background: #fffdf9; box-shadow: 0 0 0 .5px rgba(90, 70, 40, .08), 0 3px 10px rgba(90, 70, 40, .06); }
+body.ep3 .sh2-st .sh2-search, body.ep3 .sh2-sbox { background: #ece4d6; }
+body.ep3 .sh2-st .sh2-row + .sh2-row::before, body.ep3 .sh2-st .sh2-group > * + .sh2-row::before { border-top-color: rgba(90, 70, 40, .10); }
+/* the settings search field must not run under the notebook ✎ tab */
+body.ep3 .sh2-shead { padding-right: 44px; }
