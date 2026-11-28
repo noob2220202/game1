@@ -106,8 +106,7 @@
 /* the band sits above the bottom controls (dock, green call button, 음소거) on the phone apps; white text on a darker backing over the call screen */
 .c2-subs { bottom: calc(var(--safe-bot, 0px) + 144px); }   /* clear of the home dock (its labels included) and the app bottom bars */
 /* the ringing-phone close-up: the band moves to the top of the picture so the phone's screen stays visible (content / timing unchanged) */
-#phone:has(.rm3-eye[data-closeup^="c3_phone_ring"]) .c2-subs, #phone.c3-cards-up:not(.kb-open):has(.rm3-eye[data-closeup^="c3_phone_ring"]) .c2-subs,
-#phone:has(.fl3-eyefb[data-closeup^="c3_phone_ring"]) .c2-subs { top: max(64px, calc(var(--sb-h, 30px) + 60px)); bottom: auto; }
+#phone:has([data-qa="room.eye"][data-closeup^="c3_phone_ring"]) .c2-subs, #phone.c3-cards-up:not(.kb-open):has([data-qa="room.eye"][data-closeup^="c3_phone_ring"]) .c2-subs { top: max(64px, calc(var(--sb-h, 30px) + 60px)); bottom: auto; }
 .c2-mono { bottom: calc(var(--safe-bot, 0px) + 188px); }
 /* ep3 bands: warm night glass with a hairline (reads over white app screens and dark photos alike) */
 body.ep3 .c2-sub { background: rgba(20, 15, 11, .74); border: 1px solid rgba(255, 228, 190, .1); border-radius: 12px; padding: 6px 14px; color: #fbf6ee; font-size: calc(14px * var(--ts, 1));

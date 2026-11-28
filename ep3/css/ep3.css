@@ -45,8 +45,8 @@ body.ep3 { --hand: 'Gaegu', cursive; --fl3-warm: #d9a873; --fl3-btn: #7a5236; --
   background: radial-gradient(circle at 50% 30%, rgba(217, 168, 115, .22), rgba(217, 168, 115, .06) 70%); border: 1px solid rgba(217, 168, 115, .22); }
 .fl3-confirm-ic svg { width: 24px; height: 24px; }
 .fl3-confirm-ic + p { text-align: center; }
-.fl3-confirm-btns { display: flex; gap: 8px; }
-.fl3-confirm-btns .fl3-btn { flex: 1; padding: 0 10px; min-height: 48px; }
+.fl3-confirm-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.fl3-confirm-btns .fl3-btn { flex: 1 1 auto; padding: 0 14px; min-height: 48px; white-space: nowrap; }
 @keyframes fl3Fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes fl3Rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
