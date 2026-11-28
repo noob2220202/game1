@@ -824,8 +824,11 @@ async function run(browser, base, httpOrigin) {
     note('end card', JSON.stringify(card));
     const want = ['경찰은 404호 붙박이장 뒤 배관 점검구에서', '1년 치의 사진과 윤세아 씨의 물건들을 수거했다.', '윤세아 씨의 행방은 아직 찾지 못했다.', '그 남자는 아직 잡히지 않았다.', '지민의 신고로 경찰은 04시 51분에 도착했다.', "해솔빌 관리사무소는 '관리실' 사칭 번호를 신고했다.", '그날 아침, 세아 엄마는 1년 만에 처음으로 전화를 걸지 않았다.'];
     check('ending card: base lines + jiminTold · managerExposed · momRead variants', want.every((w) => card.includes(w)), JSON.stringify(card));
-    const lt = await ev(() => ({ btns: [...document.querySelectorAll('.el-btns button')].map((b) => b.textContent), letter: (document.querySelector('.el-text') || {}).textContent }));
-    check('ending: friend letter with 진짜로 보내기 · 처음부터', JSON.stringify(lt.btns) === JSON.stringify(['진짜로 보내기', '처음부터']) && /하루야/.test(lt.letter || ''), JSON.stringify(lt));
+    const lt = await ev(() => ({ btns: [...document.querySelectorAll('.el-btns button')].map((b) => b.textContent), letter: (document.querySelector('.el-text') || {}).textContent, cfg: (window.CONFIG && window.CONFIG.ENDING_LETTER) || '' }));
+    // (d9545a1 replaced the name-addressed letter by a production-style one — the check used to look for '하루야' in it. It now demands the
+    //  rendered letter to be EXACTLY the configured CONFIG.ENDING_LETTER (whitespace-insensitive), which is stricter than a name regex.)
+    const nzL = (x) => String(x || '').replace(/\s+/g, '');
+    check('ending: friend letter (= CONFIG.ENDING_LETTER) with 진짜로 보내기 · 처음부터', JSON.stringify(lt.btns) === JSON.stringify(['진짜로 보내기', '처음부터']) && nzL(lt.cfg).length > 20 && nzL(lt.letter) === nzL(lt.cfg), JSON.stringify(lt));
     await shot('end_letter');
     if (clean) {
       note('credits', JSON.stringify(credits));
