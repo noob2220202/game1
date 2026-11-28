@@ -98,7 +98,7 @@
 .cm3-meta .so2-time { padding-bottom: 0; }
 .cm3-u { font-size: 11px; font-weight: 700; color: #d9a300; line-height: 1; }
 .cm3-sk-talk .cm3-u { color: #b88a00; }
-.cm3-callb { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; text-align: left; }
+.cm3-callb { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-align: left; }
 .cm3-callb:disabled { cursor: default; opacity: 1; }
 .cm3-callic { width: 18px; height: 18px; flex: none; display: inline-flex; color: currentColor; opacity: .85; }
 .cm3-callic svg { width: 100%; height: 100%; }
@@ -168,3 +168,262 @@ button.cm3-frow:active { background: rgba(0,0,0,.04); }
 .cm3-prof-b { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 72px; min-height: 64px; color: #fff !important; font-size: calc(12.5px * var(--ts, 1)); }
 .cm3-prof-b i { width: 28px; height: 28px; display: flex; }
 .cm3-prof-b i svg { width: 100%; height: 100%; }
+
+/* =========================================================
+ * ep3 polish layer ("golden hour") — 전화 · 메시지 · 톡 skins. Warm paper surfaces, hairline + one soft shadow, warm-hue
+ * initials (deterministic per contact / thread id — never by puzzle relevance), quiet unread dot, refined bubbles.
+ * Equal things look equal: every recents / log row, every thread row, every bubble of a kind gets the same treatment.
+ * ========================================================= */
+.cm3-ph, .cm3-sms, .cm3-chat, .cm3-tk, .cm3-tset, .cm3-emerg {
+  --cm-bg: var(--e3-paper, #fbf8f3); --cm-bg2: #f2ebdf; --cm-card: var(--e3-paper-2, #fffaf2); --cm-ink: var(--e3-ink, #1d1a16);
+  --cm-ink2: var(--e3-ink-2, #4a4036); --cm-mut: var(--e3-ink-3, #6f665b); --cm-mut2: var(--e3-ink-4, #9a9087);
+  --cm-line: var(--e3-line, rgba(60,45,25,.10)); --cm-line2: var(--e3-line-2, rgba(60,45,25,.16));
+  --cm-acc: var(--e3-amber-600, #a56a37); --cm-acc-soft: var(--e3-amber-100, #fbeed6); --cm-red: #d33b2c;
+  --cm-av-amber: #c8955c; --cm-av-terra: #bd7a5f; --cm-av-olive: #8c9265; --cm-av-rose: #b6838a; --cm-av-slate: #7d8b9a; --cm-av-plum: #917e9d;
+  --cm-av-hi: linear-gradient(160deg, rgba(255,255,255,.26), rgba(255,255,255,0) 58%);
+}
+/* the md2 / cr tokens re-tinted for the comms screens only */
+.cm3-ph, .cm3-emerg { --md-bg: var(--cm-bg); --md-bg2: var(--cm-bg2); --md-ink: var(--cm-ink); --md-mut: var(--cm-mut2); --md-line: var(--cm-line); --md-acc: var(--cm-acc); --md-card: var(--cm-card); }
+.cm3-ph, .cm3-sms { --cr-ink: var(--cm-ink); --cr-mut: var(--cm-mut); --cr-line: var(--cm-line); --cr-bg: var(--cm-bg); --cr-bg2: var(--cm-bg2); --cr-acc: var(--cm-acc); --cr-red: var(--cm-red); }
+.cm3-ph.screen-view, .cm3-ph .sv-body, .cm3-ph .sv-head,
+.cm3-sms.screen-view, .cm3-sms .sv-body, .cm3-sms .sv-head,
+.cm3-tk.screen-view, .cm3-tk .sv-body, .cm3-tk .sv-head, .cm3-tset.screen-view, .cm3-tset .sv-head, .cm3-tset .sv-body { background: var(--cm-bg) !important; color: var(--cm-ink); }
+.cm3-ph .sv-head, .cm3-sms .sv-head, .cm3-tk .sv-head, .cm3-tset .sv-head, .cm3-sk-sms .sv-head { border-bottom: .5px solid var(--cm-line); }
+.cm3-ph .sv-back, .cm3-sms .sv-back, .cm3-tk .sv-back, .cm3-tset .sv-back, .cm3-sk-sms .sv-back { color: var(--cm-ink); }
+.cm3-ph .sv-title, .cm3-sms .sv-title, .cm3-tk .sv-title, .cm3-tset .sv-title { letter-spacing: -.2px; }
+.cm3-ph .md2-hbtn, .cm3-sms .so2-ib, .cm3-tk .so2-ib { color: var(--cm-ink2) !important; transition: background .18s, transform .18s; }
+.cm3-ph .md2-hbtn:active, .cm3-sms .so2-ib:active { background: rgba(120,90,50,.10); transform: scale(.94); }
+
+/* ---------- avatars: photo when a key exists, else a warm initial (deterministic by id) ---------- */
+.cm3-av, .cm3-sms .so2-av, .cm3-chat .so2-av, .cm3-tk .so2-av { --av: #a8927a; background: var(--cm-av-hi), var(--av) !important; color: #fffaf2; box-shadow: inset 0 0 0 .5px rgba(60,40,20,.14); font-weight: 600; letter-spacing: -.5px; }
+.cm3-av > span, .cm3-ph .so2-av-i, .cm3-sms .so2-av-i, .cm3-chat .so2-av-i, .cm3-tk .so2-av-i { text-shadow: 0 1px 1px rgba(60,35,15,.18); }
+[data-qa$=":kang"] .cm3-av, [data-scr="phone.contact.kang"] .cm3-av, [data-qa="sms.thread:kang"] .so2-av, [data-scr="sms.kang"] .so2-av { --av: var(--cm-av-slate); }
+[data-qa$=":office"] .cm3-av, [data-scr="phone.contact.office"] .cm3-av, [data-qa="sms.thread:office"] .so2-av, [data-scr="sms.office"] .so2-av { --av: var(--cm-av-olive); }
+[data-qa$=":churchOffice"] .cm3-av, [data-scr="phone.contact.churchOffice"] .cm3-av, [data-qa="sms.thread:web"] .so2-av, [data-scr="sms.web"] .so2-av { --av: var(--cm-av-plum); }
+[data-qa$=":kitchenChief"] .cm3-av, [data-scr="phone.contact.kitchenChief"] .cm3-av, [data-qa="talk.thread:kitchen"] .so2-av { --av: var(--cm-av-terra); }
+[data-qa$=":vet"] .cm3-av, [data-scr="phone.contact.vet"] .cm3-av, [data-qa="sms.thread:parcel"] .so2-av, [data-scr="sms.parcel"] .so2-av { --av: var(--cm-av-amber); }
+[data-qa$=":kwon"] .cm3-av, [data-scr="phone.contact.kwon"] .cm3-av { --av: var(--cm-av-rose); }
+[data-qa$=":ricecake"] .cm3-av, [data-scr="phone.contact.ricecake"] .cm3-av { --av: var(--cm-av-olive); }
+[data-qa$=":butcher"] .cm3-av, [data-scr="phone.contact.butcher"] .cm3-av { --av: var(--cm-av-terra); }
+[data-qa="talk.thread:group3"] .so2-av { --av: var(--cm-av-plum); }
+/* the engine's hashed initial palette (friends list · group senders) → the warm set, same mapping every time */
+.cm3-tk .so2-av[style*="rgb(142, 154, 175)"], .cm3-chat .so2-av[style*="rgb(142, 154, 175)"] { --av: var(--cm-av-slate); }
+.cm3-tk .so2-av[style*="rgb(163, 177, 138)"], .cm3-chat .so2-av[style*="rgb(163, 177, 138)"] { --av: var(--cm-av-olive); }
+.cm3-tk .so2-av[style*="rgb(201, 162, 126)"], .cm3-chat .so2-av[style*="rgb(201, 162, 126)"] { --av: var(--cm-av-amber); }
+.cm3-tk .so2-av[style*="rgb(157, 140, 181)"], .cm3-chat .so2-av[style*="rgb(157, 140, 181)"] { --av: var(--cm-av-plum); }
+.cm3-tk .so2-av[style*="rgb(127, 167, 181)"], .cm3-chat .so2-av[style*="rgb(127, 167, 181)"] { --av: var(--cm-av-terra); }
+.cm3-tk .so2-av[style*="rgb(181, 140, 140)"], .cm3-chat .so2-av[style*="rgb(181, 140, 140)"] { --av: var(--cm-av-rose); }
+.cm3-chat .so2-av[style*="rgb(159, 176, 184)"] { --av: var(--cm-av-slate); }
+
+/* ---------- 전화 · keypad ---------- */
+.cm3-ph .md2-kp { background: radial-gradient(120% 55% at 50% 0%, rgba(251,238,214,.55), rgba(251,238,214,0) 70%); }
+.cm3-kp-name { color: var(--cm-acc); font-weight: 600; letter-spacing: .1px; }
+.cm3-ph .md2-dial-num, .cm3-emerg .md2-dial-num { color: var(--cm-ink); font-weight: 300; letter-spacing: 1.5px; font-variant-numeric: tabular-nums; }
+.cm3-ph .md2-dial-key, .cm3-emerg .md2-dial-key {
+  background: linear-gradient(180deg, #f8f2e8, #efe6d7) !important; color: var(--cm-ink);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 .5px rgba(90,65,35,.12), 0 1px 2px rgba(90,65,35,.08);
+  transition: background .18s, transform .18s;
+}
+.cm3-ph .md2-dial-key:active, .cm3-emerg .md2-dial-key:active { background: linear-gradient(180deg, #ebdfcb, #e2d3bb) !important; transform: scale(.97); }
+.cm3-ph .md2-dial-key b, .cm3-emerg .md2-dial-key b { color: var(--cm-ink); font-weight: 400; }
+.cm3-ph .md2-dial-key small, .cm3-emerg .md2-dial-key small { color: var(--cm-mut2); }
+.cm3-ph .md2-dial-go {
+  background: radial-gradient(120% 90% at 50% 0%, #4fd47a, #2bb257 55%, #239a4a) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 6px 16px rgba(37,152,74,.26), 0 1px 2px rgba(37,152,74,.2);
+  transition: transform .18s, filter .18s;
+}
+.cm3-ph .md2-dial-del, .cm3-emerg .md2-dial-del { color: var(--cm-mut) !important; border-radius: 50%; transition: background .18s; }
+.cm3-ph .md2-dial-del:active, .cm3-emerg .md2-dial-del:active { background: rgba(120,90,50,.10); }
+/* tab bar — warm glass, hairline on top */
+.cm3-ph .md2-tabs { background: rgba(251,248,243,.94); border-top: .5px solid var(--cm-line); box-shadow: 0 -6px 18px rgba(90,70,40,.04); }
+.cm3-ph .md2-tab { color: var(--cm-mut2) !important; transition: color .18s, transform .18s; }
+.cm3-ph .md2-tab:active { transform: scale(.96); }
+.cm3-ph .md2-tab.on { color: var(--cm-ink) !important; }
+.cm3-ph .md2-tab.on svg { color: var(--cm-acc); }
+/* ⋮ menu (phone · 메시지) — warm paper card, hairline + one soft shadow */
+.cm3-ph .md2-menu, .cm3-sms .md2-menu { background: var(--cm-card); color: var(--cm-ink); border-radius: var(--e3-r-md, 18px); padding: 6px; min-width: 188px;
+  box-shadow: 0 0 0 .5px var(--cm-line2), var(--e3-sh-2, 0 8px 24px rgba(90,70,40,.14)); }
+.cm3-ph .md2-menu-i, .cm3-sms .md2-menu-i { border-radius: 12px; padding: 0 16px; transition: background .18s; }
+.cm3-ph .md2-menu-i + .md2-menu-i, .cm3-sms .md2-menu-i + .md2-menu-i { box-shadow: inset 0 .5px 0 var(--cm-line); }
+.cm3-ph .md2-menu-i:active, .cm3-sms .md2-menu-i:active { background: rgba(196,138,82,.12); }
+/* lock 긴급 통화 — the same warm paper keypad, the title keeps its signal red */
+.cm3-emerg.md2-em { background: linear-gradient(180deg, #fbf3e6, var(--e3-paper, #fbf8f3) 40%); color: var(--cm-ink); }
+.cm3-emerg .md2-em-head b { color: var(--cm-red); letter-spacing: -.2px; }
+.cm3-emerg .md2-hbtn { color: var(--cm-ink) !important; }
+.cm3-emerg .md2-dial-go { background: radial-gradient(120% 90% at 50% 0%, #ec6a5b, #d7473a 55%, #c03a2e) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 6px 16px rgba(192,58,46,.26); }
+
+/* ---------- 전화 · 최근 기록 ---------- */
+.cm3-ph .cm3-sbox { margin: 12px 16px 6px; border-radius: 14px; background: var(--cm-bg2); box-shadow: inset 0 0 0 .5px var(--cm-line); }
+.cm3-ph .cm3-sbox > i { color: var(--cm-mut2); }
+.cm3-ph .cm3-sfld .fld-ph, .cm3-sfield .fld-ph { color: var(--cm-mut2); }
+.cm3-ph .cm3-rday { position: sticky; top: 0; z-index: 1; padding: 14px 20px 6px; background: rgba(251,248,243,.95); color: var(--cm-mut); font-size: calc(12.5px * var(--ts, 1)); font-weight: 600; letter-spacing: .2px; }
+.cm3-rrow { position: relative; gap: 12px; min-height: 66px; padding: 8px 4px 8px 16px; border-bottom: 0; transition: background .18s; }
+.cm3-rrow::after { content: ''; position: absolute; left: 64px; right: 0; bottom: 0; height: .5px; background: var(--cm-line); }
+.cm3-rrow:active { background: rgba(196,138,82,.08); }
+.cm3-rdir { width: 36px; height: 36px; border-radius: 50%; align-items: center; justify-content: center; background: var(--cm-bg2); color: var(--cm-mut); box-shadow: inset 0 0 0 .5px var(--cm-line); }
+.cm3-rdir svg { width: 17px; height: 17px; }
+.cm3-rmain b { color: var(--cm-ink); letter-spacing: -.2px; }
+.cm3-rmain small { color: var(--cm-mut); font-variant-numeric: tabular-nums; }
+.cm3-rside { color: var(--cm-mut2); font-size: calc(12.5px * var(--ts, 1)); font-variant-numeric: tabular-nums; }
+.cm3-rmic { color: var(--cm-mut2); }
+.cm3-rrow.missed .cm3-rmain b, .cm3-rrow.missed .cm3-rmain small, .cm3-rrow.missed .cm3-rdir { color: var(--cm-red); }
+.cm3-rrow.missed .cm3-rdir { background: rgba(211,59,44,.08); box-shadow: inset 0 0 0 .5px rgba(211,59,44,.16); }
+.cm3-rinfo { color: var(--cm-acc) !important; border-radius: 50%; transition: background .18s, transform .18s; }
+.cm3-rinfo:active { background: rgba(196,138,82,.14); transform: scale(.94); }
+.cm3-rinfo svg { width: 21px; height: 21px; }
+
+/* ---------- 전화 · 연락처 ---------- */
+.cm3-chead { padding: 18px 20px 6px; font-size: calc(24px * var(--ts, 1)); letter-spacing: -.4px; color: var(--cm-ink); }
+.cm3-crow { position: relative; gap: 14px; min-height: 60px; padding: 8px 20px; color: var(--cm-ink); font-weight: 500; transition: background .18s; }
+.cm3-crow::after { content: ''; position: absolute; left: 74px; right: 0; bottom: 0; height: .5px; background: var(--cm-line); }
+.cm3-crow:active { background: rgba(196,138,82,.08); }
+.cm3-crow > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cm3-gap { height: 10px; }
+
+/* ---------- contact detail · call detail · 통화 기록 ---------- */
+.cm3-cdetv .sv-body, .cm3-logv .sv-body { background: radial-gradient(130% 40% at 50% 0%, var(--e3-amber-50, #fff8ec), rgba(255,248,236,0) 100%), var(--cm-bg) !important; }
+.cm3-cdetv .sv-head, .cm3-logv .sv-head { border-bottom-color: transparent; background: var(--e3-amber-50, #fff8ec) !important; }
+.cm3-cdet { gap: 6px; padding: 18px 0 32px; }
+.cm3-cdet > .cm3-av { box-shadow: 0 0 0 3px var(--cm-card), 0 0 0 3.5px var(--cm-line2), var(--e3-sh-2, 0 8px 24px rgba(90,70,40,.14)); }
+.cm3-cdet-n { margin-top: 12px; color: var(--cm-ink); letter-spacing: -.4px; }
+.cm3-cdet-num, .cm3-cdet-line { color: var(--cm-mut); font-variant-numeric: tabular-nums; }
+.cm3-cdet-btns { gap: 32px; margin: 16px 0 18px; }
+.cm3-cbtn { color: var(--cm-ink2) !important; font-weight: 500; transition: transform .18s; }
+.cm3-cbtn i { width: 52px; height: 52px; color: var(--cm-acc); background: linear-gradient(180deg, #fff6e8, var(--cm-acc-soft)); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 .5px rgba(165,106,55,.22), 0 2px 6px rgba(165,106,55,.12); transition: background .18s; }
+.cm3-cbtn:active { transform: scale(.96); }
+.cm3-cbtn:active i { background: var(--e3-amber-200, #f3dcb4); }
+/* the single rows under the header (통화 기록 › · 녹음 1 ›) — one inset card each */
+.cm3-cdet .cm3-row { align-self: stretch; width: auto; margin: 4px 16px; min-height: 54px; padding: 0 16px 0 18px; border: 0; border-radius: var(--e3-r-md, 18px); background: var(--cm-card);
+  box-shadow: 0 0 0 .5px var(--cm-line2), var(--e3-sh-1, 0 3px 10px rgba(90,70,40,.08)); color: var(--cm-ink); font-weight: 500; transition: background .18s, transform .18s; }
+.cm3-cdet .cm3-row:active { background: #f6eddf; transform: scale(.985); }
+.cm3-cdet .cm3-row > span { flex: 1; }
+.cm3-cdet .cm3-chev { color: var(--cm-mut2); }
+.cm3-others { align-self: stretch; margin: 14px 16px 0; border: 0; border-radius: var(--e3-r-md, 18px); background: var(--cm-card); overflow: hidden; box-shadow: 0 0 0 .5px var(--cm-line2), var(--e3-sh-1, 0 3px 10px rgba(90,70,40,.08)); }
+.cm3-orow { padding: 13px 18px; color: var(--cm-ink2); border-bottom: 0; font-variant-numeric: tabular-nums; line-height: 1.4; }
+.cm3-orow + .cm3-orow { box-shadow: inset 0 .5px 0 var(--cm-line); }
+.cm3-log-h { padding: 18px 20px 14px; border-bottom: .5px solid var(--cm-line); }
+.cm3-log-h b { color: var(--cm-ink); letter-spacing: -.3px; }
+.cm3-log-h span { color: var(--cm-mut); }
+.cm3-lrow { position: relative; border-bottom: 0; min-height: 62px; }
+.cm3-lrow::after { content: ''; position: absolute; left: 20px; right: 0; bottom: 0; height: .5px; background: var(--cm-line); }
+.cm3-ld { color: var(--cm-ink); }
+.cm3-lt { color: var(--cm-mut2); font-variant-numeric: tabular-nums; }
+.cm3-ll { color: var(--cm-mut); font-variant-numeric: tabular-nums; }
+.cm3-lrow.missed .cm3-ld, .cm3-lrow.missed .cm3-ll { color: var(--cm-red); }
+
+/* ---------- empty states (search with no result · empty thread) — a quiet glyph above the existing words ---------- */
+.cm3-ph .cm3-empty, .cm3-sms .cm3-empty, .cm3-chat .cm3-empty { color: var(--cm-mut); gap: 12px; word-break: keep-all; }
+.cm3-ph .cm3-empty::before, .cm3-sms .cm3-empty::before, .cm3-chat .cm3-empty::before { content: ''; flex: none; width: 56px; height: 56px; border-radius: 50%; background-color: var(--cm-bg2);
+  box-shadow: inset 0 0 0 .5px var(--cm-line2);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='5.5' fill='none' stroke='%23a89a8a' stroke-width='1.6'/%3E%3Cpath d='M14.8 14.8l4 4' stroke='%23a89a8a' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 26px; background-position: center; background-repeat: no-repeat; }
+.cm3-chat .cm3-empty::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 6h15v10h-9l-4.5 3.4V16H4.5z' fill='none' stroke='%23a89a8a' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* ---------- 메시지 · list ---------- */
+.cm3-sms .cm3-slist { padding: 4px 0 24px; }
+.cm3-srow { position: relative; gap: 14px; min-height: 76px; padding: 10px 16px 10px 18px; border-bottom: 0; color: var(--cm-ink); transition: background .18s; }
+.cm3-srow::after { content: ''; position: absolute; left: 80px; right: 0; bottom: 0; height: .5px; background: var(--cm-line); }
+.cm3-srow:active { background: rgba(196,138,82,.08); }
+.cm3-srow .so2-av { width: 48px !important; height: 48px !important; font-size: 20px !important; }
+.cm3-smain { gap: 4px; }
+.cm3-smain b { font-size: calc(16px * var(--ts, 1)); font-weight: 600; color: var(--cm-ink); letter-spacing: -.2px; }
+.cm3-sprev { font-size: calc(14px * var(--ts, 1)); color: var(--cm-mut); line-height: 1.35; }
+.cm3-srow.unread .cm3-smain b { font-weight: 700; }
+.cm3-srow.unread .cm3-sprev { color: var(--cm-ink2); }
+.cm3-sside { gap: 8px; padding-top: 3px; font-size: calc(12px * var(--ts, 1)); color: var(--cm-mut2); font-variant-numeric: tabular-nums; }
+/* unread: a small amber dot (the count stays in the DOM, it is just not drawn as a loud badge) */
+.cm3-sbadge { min-width: 0; width: 9px; height: 9px; padding: 0; border-radius: 50%; overflow: hidden; color: transparent; font-size: 0; background: var(--e3-amber-500, #c48a52); box-shadow: 0 0 0 2px rgba(196,138,82,.16); }
+.cm3-sfield { margin: 12px 16px 6px; border-radius: 14px; background: var(--cm-bg2); box-shadow: inset 0 0 0 .5px var(--cm-line); }
+
+/* ---------- chat (메시지 thread · E5 easy thread) ---------- */
+.cm3-sk-sms.so2-chat, .cm3-sk-sms .sv-body, .cm3-sk-sms .so2-cbody { background: var(--e3-cream, #f4efe6) !important; }
+.cm3-sk-sms .sv-head { background: rgba(251,248,243,.97) !important; }
+.cm3-chat .so2-ch-title { gap: 10px; }
+.cm3-chat .so2-ch-n { letter-spacing: -.2px; }
+.cm3-sk-sms .so2-ch-title .so2-av { box-shadow: inset 0 0 0 .5px rgba(60,40,20,.14), 0 1px 3px rgba(90,70,40,.12); }
+.cm3-sk-sms .so2-day span { padding: 4px 12px; border-radius: 12px; background: rgba(255,250,242,.9); color: var(--cm-mut); box-shadow: 0 0 0 .5px var(--cm-line2); font-variant-numeric: tabular-nums; }
+.cm3-sk-sms .so2-bub { background: var(--cm-card); color: var(--cm-ink); border-radius: 20px 20px 20px 6px; box-shadow: 0 0 0 .5px rgba(90,65,35,.10), 0 1px 2px rgba(90,65,35,.06); }
+.cm3-sk-sms .so2-row.me .so2-bub { background: linear-gradient(180deg, #f3d3a2, #eac38a); color: #2c1e10; border-radius: 20px 20px 6px 20px; box-shadow: 0 0 0 .5px rgba(150,95,40,.18), 0 1px 2px rgba(150,95,40,.10); }
+/* grouping: inside a same-minute run only the last bubble keeps the tail corner */
+.cm3-sk-sms .so2-row:not(.me):has(+ .so2-row:not(.me):not(.first)) .so2-bub { border-bottom-left-radius: 20px; }
+.cm3-sk-sms .so2-row:not(.me):not(.first) .so2-bub { border-top-left-radius: 6px; }
+.cm3-sk-sms .so2-row.me:has(+ .so2-row.me:not(.first)) .so2-bub { border-bottom-right-radius: 20px; }
+.cm3-sk-sms .so2-row.me:not(.first) .so2-bub { border-top-right-radius: 6px; }
+.cm3-chat .so2-time { color: var(--cm-mut2); font-variant-numeric: tabular-nums; letter-spacing: -.1px; }
+.cm3-sk-talk .so2-time { color: #557069; }
+/* input bar — warm paper, a soft field, the send key fills when there is text */
+.cm3-sk-sms .so2-cfoot { background: rgba(251,248,243,.97); border-top: .5px solid var(--cm-line); }
+.cm3-chat .so2-comp { padding: 8px 12px 0; gap: 8px; }
+.cm3-chat .so2-comp .fld, .cm3-chat .so2-field { background: var(--cm-bg2, #f2ebdf); border: 0; box-shadow: inset 0 0 0 .5px var(--cm-line2); color: var(--cm-ink); }
+.cm3-chat .so2-comp .fld.focus { background: #fffdf8; box-shadow: inset 0 0 0 1px rgba(165,106,55,.32); }
+.cm3-chat .so2-comp .fld .fld-ph { color: var(--cm-mut2); }
+.cm3-chat .so2-send { background: var(--cm-bg2, #f2ebdf); color: var(--cm-mut2); box-shadow: inset 0 0 0 .5px var(--cm-line2); }
+.cm3-chat .so2-send.on { background: radial-gradient(120% 90% at 50% 0%, #d29a62, #b77840 60%, #a56a37); color: #fffaf2; box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 3px 10px rgba(165,106,55,.28); }
+.cm3-sk-talk .so2-send.on { background: radial-gradient(120% 90% at 50% 0%, #4dbdaa, #2f9a88 60%, #27806f); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 3px 10px rgba(39,128,111,.25); }
+/* chips (input-bar suggestions) — warm outline pills, all alike */
+.cm3-chat .so2-chip { background: var(--cm-card); border: 1px solid rgba(196,138,82,.42); color: var(--cm-ink2); border-radius: 18px; box-shadow: 0 1px 2px rgba(90,65,35,.06); transition: background .18s, transform .18s; }
+.cm3-chat .so2-chip:active { background: var(--cm-acc-soft); transform: scale(.98); }
+.cm3-chat .so2-chip .so2-pen { color: var(--cm-acc); }
+.cm3-chat .so2-chip-x { border-color: var(--cm-line2); color: var(--cm-mut); }
+.cm3-sk-talk .so2-chip { border-color: rgba(47,154,136,.38); }
+
+/* ---------- 톡 (logged in) ---------- */
+.cm3-sk-talk .so2-bub { box-shadow: 0 1px 1.5px rgba(22,64,58,.10); }
+.cm3-sk-talk .so2-day span { box-shadow: inset 0 0 0 .5px rgba(255,255,255,.14); font-variant-numeric: tabular-nums; }
+.cm3-sk-talk .so2-cfoot { background: rgba(255,255,255,.97); }
+.cm3-sk-talk .so2-av, .cm3-sk-talk .cm3-avbtn { box-shadow: inset 0 0 0 .5px rgba(22,64,58,.16); }
+.cm3-fold { background: rgba(255,255,255,.58) !important; box-shadow: 0 0 0 .5px rgba(255,255,255,.7), 0 1px 3px rgba(22,64,58,.08); font-weight: 500; transition: background .18s, transform .18s; }
+/* room header: the room's own picture beside the name (photo rooms) or a quiet group glyph (group rooms) */
+.cm3-sk-talk .so2-ch-title::before { content: ''; flex: none; width: 34px; height: 34px; border-radius: 38%; box-shadow: inset 0 0 0 .5px rgba(22,64,58,.16); display: none; }
+.cm3-sk-talk[data-scr="talk.sea"] .so2-ch-title::before { display: block; background: url(../../assets/img/avatar_sea.jpg) center / cover no-repeat; }
+.cm3-sk-talk[data-scr="talk.jimin"] .so2-ch-title::before { display: block; background: url(../../assets/img/avatar_jimin.jpg) center / cover no-repeat; }
+.cm3-sk-talk[data-scr="talk.self"] .so2-ch-title::before { display: block; background: url(../../assets/img/avatar_mom.jpg) center / cover no-repeat; }
+.cm3-sk-talk[data-scr^="talk.group."] .so2-ch-title::before { display: block; background-color: var(--cm-av-plum);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='9' cy='9' r='3.2' fill='%23fffaf2'/%3E%3Ccircle cx='16' cy='10' r='2.6' fill='%23fffaf2' opacity='.8'/%3E%3Cpath d='M3.5 18.5c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6z' fill='%23fffaf2'/%3E%3Cpath d='M14.6 14.3c.5-.2 1-.3 1.6-.3 2.2 0 3.9 1.3 4.3 4.5h-4.6' fill='%23fffaf2' opacity='.8'/%3E%3C/svg%3E"), var(--cm-av-hi);
+  background-size: 22px, cover; background-repeat: no-repeat; background-position: center; }
+.cm3-sk-talk[data-scr="talk.group.kitchen"] .so2-ch-title::before { background-color: var(--cm-av-terra); }
+.cm3-sk-talk .so2-ch-tt { min-width: 0; }
+.cm3-sk-talk .so2-ch-name { display: flex; align-items: baseline; min-width: 0; }
+.cm3-sk-talk .so2-ch-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.cm3-sk-talk button.so2-ch-title { transition: opacity .18s; }
+.cm3-sk-talk button.so2-ch-title:active { opacity: .75; }
+/* chat list */
+.cm3-tk .so2-tk-list { padding: 6px 0 20px; }
+.cm3-trow { position: relative; gap: 14px; min-height: 76px; padding: 10px 18px; transition: background .18s; }
+.cm3-trow:active { background: rgba(196,138,82,.08); }
+.cm3-trow::after { content: ''; position: absolute; left: 80px; right: 0; bottom: 0; height: .5px; background: var(--cm-line); }
+.cm3-trow .so2-tk-main { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.cm3-trow .so2-tk-name { color: var(--cm-ink); font-size: calc(16px * var(--ts, 1)); font-weight: 600; letter-spacing: -.2px; }
+.cm3-trow .so2-tk-prev { color: var(--cm-mut); font-size: calc(14px * var(--ts, 1)); }
+.cm3-trow .so2-tk-when { color: var(--cm-mut2); font-size: calc(12px * var(--ts, 1)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cm3-members { color: var(--cm-mut2); font-weight: 500; font-variant-numeric: tabular-nums; }
+.cm3-pin { color: var(--cm-mut2); }
+/* bottom tabs 친구 · 채팅 · 더보기 — a glyph above each existing label */
+.cm3-ttabs { background: rgba(251,248,243,.95); border-top: .5px solid var(--cm-line); box-shadow: 0 -6px 18px rgba(90,70,40,.04); padding-top: 2px; }
+.cm3-ttab { flex-direction: column; gap: 3px; min-height: 54px; color: var(--cm-mut2) !important; font-size: calc(11.5px * var(--ts, 1)); font-weight: 500; transition: color .18s, transform .18s; }
+.cm3-ttab:active { transform: scale(.96); }
+.cm3-ttab.on { color: var(--cm-ink) !important; font-weight: 600; }
+.cm3-ttab::before { content: ''; flex: none; width: 24px; height: 24px; background-color: currentColor; -webkit-mask: var(--tg) center / contain no-repeat; mask: var(--tg) center / contain no-repeat; }
+.cm3-ttab.on::before { background-color: var(--cm-acc); }
+[data-qa="talk.tab:friends"] { --tg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='8.5' r='4'/%3E%3Cpath d='M4.5 20c.8-4 3.8-6.2 7.5-6.2s6.7 2.2 7.5 6.2z'/%3E%3C/svg%3E"); }
+[data-qa="talk.tab:chats"] { --tg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4.5c-4.7 0-8.5 3-8.5 6.7 0 2.3 1.5 4.3 3.8 5.5l-.9 3.3 3.8-2.4c.6.1 1.2.2 1.8.2 4.7 0 8.5-3 8.5-6.6S16.7 4.5 12 4.5z'/%3E%3C/svg%3E"); }
+[data-qa="talk.tab:more"] { --tg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='5.5' cy='12' r='2.1'/%3E%3Ccircle cx='12' cy='12' r='2.1'/%3E%3Ccircle cx='18.5' cy='12' r='2.1'/%3E%3C/svg%3E"); }
+/* 친구 · 더보기 */
+.cm3-fh { padding: 18px 18px 8px; color: var(--cm-mut); font-size: calc(12.5px * var(--ts, 1)); letter-spacing: .2px; }
+.cm3-friends .cm3-fh:not(:first-child) { border-top: .5px solid var(--cm-line); margin-top: 6px; }
+.cm3-frow { min-height: 60px; padding: 7px 18px; color: var(--cm-ink); transition: background .18s; }
+button.cm3-frow:active { background: rgba(196,138,82,.08); }
+.cm3-fmain b { color: var(--cm-ink); font-weight: 500; letter-spacing: -.2px; }
+.cm3-frow.me .cm3-fmain b { font-size: calc(17px * var(--ts, 1)); font-weight: 600; }
+.cm3-fmain small { color: var(--cm-mut); }
+.cm3-mrow { min-height: 58px; padding: 10px 20px; color: var(--cm-ink); border-bottom: .5px solid var(--cm-line); transition: background .18s; }
+button.cm3-mrow:active { background: rgba(196,138,82,.08); }
+.cm3-mrow .cm3-chev { color: var(--cm-mut2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cm3-ph *, .cm3-sms *, .cm3-chat *, .cm3-tk *, .cm3-emerg * { transition-duration: .01s !important; }
+}
+/* search fields: one clean field (the inner .fld draws nothing of its own) */
+.cm3-sbox .fld, .cm3-sfield .fld { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+.cm3-ph .cm3-sbox, .cm3-sfield { transition: box-shadow .18s, background .18s; }
+.cm3-ph .cm3-sbox:has(.fld.focus), .cm3-sfield:has(.fld.focus) { background: #fffdf8; box-shadow: inset 0 0 0 1px rgba(165,106,55,.32); }
