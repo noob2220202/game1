@@ -12,7 +12,6 @@ exports.groups = [
     { name: 'warn', run: async (H, shot) => { await H.tap('title.start', { after: 1400 }); await H.waitFor('warn.ok'); await shot(); } },
     { name: 'ear', run: async (H, shot) => { await H.tap('warn.ok', { after: 1500 }); await H.waitFor('ear.ok'); await shot('before'); await H.tap('ear.ok', { after: 1500 }); await shot('heard'); } },
     { name: 'm0', run: async (H, shot) => { await H.tap('ear.start', { after: 3500 }); await H.tapIf('recap.skip', 800, 1200); await H.waitFor('room.eye', 20000); await H.sleep(2500); await shot('view1'); await H.page.keyboard.press('ArrowLeft'); await H.sleep(1800); await shot('view2'); await H.page.keyboard.press('ArrowRight'); await H.page.keyboard.press('ArrowRight'); await H.sleep(1800); await shot('view3'); } },
-    { name: 'pause', run: async (H, shot) => { await H.tap('pause.btn', { after: 1000 }); await shot(); await H.tapIf('pause.resume', 800, 600); } },
   ] },
   { id: 'title2', query: 'jump=M1', steps: [
     { name: 'title_continue', run: async (H, shot) => { await H.sleep(2500); await H.page.goto(H.page.url().replace(/[?&]jump=[A-Za-z0-9]+/, '')); await H.sleep(2200); await H.waitFor('title.continue', 15000); await shot(); } },
@@ -37,7 +36,7 @@ exports.groups = [
     { name: 'phone_contacts', run: async (H, shot) => { await H.tap('easy.phone.tab:contacts', { after: 900 }); await shot(); } },
     { name: 'contact', run: async (H, shot) => { await tapFirst(H, 'easy.contact:'); await shot(); } },
     { name: 'sms', run: async (H, shot) => { await H.tap('easy.sms', { after: 1200 }); await shot(); } },
-    { name: 'recent_sheet', run: async (H, shot) => { await H.home(); await H.tap('easy.tile:phone', { after: 900 }); await H.tap('easy.phone.tab:recent', { after: 800 }); await tapFirst(H, 'easy.recent.row:'); await shot(); await H.tapIf('easy.sheet.call', 500, 0); } },
+    { name: 'recent_sheet', run: async (H, shot) => { await H.home(); await H.tap('easy.tile:phone', { after: 900 }); await H.tap('easy.phone.tab:recent', { after: 800 }); await tapFirst(H, 'easy.recent.row:'); await shot(); await H.tapIf('easy.sheet.call', 1500, 2400); await shot('call'); await H.tapIf('call.end', 1500, 1300); } },
     { name: 'talk', run: async (H, shot) => { await H.home(); await H.tap('easy.tile:talk', { after: 1200 }); await shot(); } },
     { name: 'talk_thread', run: async (H, shot) => { await tapFirst(H, 'talk.thread:', 1400); await shot(); } },
     { name: 'gallery', run: async (H, shot) => { await H.home(); await H.tap('easy.tile:gallery', { after: 1400 }); await shot(); } },
