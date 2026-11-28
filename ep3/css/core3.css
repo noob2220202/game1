@@ -28,56 +28,74 @@
 #screen.kb-open .c3-stack { bottom: calc(var(--kbh, 300px) + 8px); }   /* a chip field owns the keyboard: lift the stack over it */
 
 /* ---------------- card boxes ---------------- */
-.c3-cbox { position: relative; flex: none; pointer-events: auto; cursor: pointer; padding: 12px 16px 13px; border-radius: 16px;
-  background: rgba(13, 13, 17, .9); border: 1px solid rgba(255, 255, 255, .08); box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
-  color: #ececef; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s ease; outline: none; touch-action: manipulation; }
+/* warm night glass: a hairline + one soft shadow + a top highlight; readable over bright and dark photos alike */
+.c3-cbox { position: relative; flex: none; pointer-events: auto; cursor: pointer; padding: 13px 17px 14px; border-radius: var(--e3-r-md, 18px);
+  background: linear-gradient(180deg, rgba(38, 31, 25, .93) 0%, rgba(20, 16, 13, .95) 100%); border: 1px solid rgba(255, 228, 190, .12);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 205, .08), 0 12px 32px rgba(0, 0, 0, .42);
+  color: #f1ebe3; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .5s var(--e3-ease, ease); outline: none; touch-action: manipulation; }
 .c3-cbox.in { opacity: 1; transform: none; }
-.c3-cbox.old { opacity: .64; pointer-events: none; background: rgba(8, 8, 11, .96); }
-.c3-cbox.old.in { opacity: .64; }
-.c3-cbox:focus-visible { box-shadow: 0 0 0 2px rgba(231, 201, 154, .7), 0 10px 30px rgba(0, 0, 0, .45); }
-.c3-cwho { font-size: calc(12.5px * var(--ts, 1)); font-weight: 700; letter-spacing: .6px; color: #e7c99a; margin-bottom: 4px; }
-.c3-ctext { font-size: calc(16px * var(--ts, 1)); line-height: 1.62; word-break: keep-all; overflow-wrap: anywhere; white-space: pre-line; min-height: 1.62em; }
-.c3-cbox.scene .c3-ctext { font-family: var(--serif, 'Gowun Batang', serif); color: #d9d6cf; font-size: calc(15.5px * var(--ts, 1)); line-height: 1.75; }
-/* {N}'s own said / sent line (a chip answer) — right side, no name tag */
-.c3-cbox.me { align-self: flex-end; max-width: 86%; padding: 10px 14px; border-radius: 16px 4px 16px 16px; background: rgba(47, 61, 84, .9);
-  border-color: rgba(150, 176, 214, .22); }
-.c3-cbox.me .c3-ctext { color: #e8eef7; font-size: calc(15px * var(--ts, 1)); }
+.c3-cbox.old { opacity: .62; pointer-events: none; background: linear-gradient(180deg, rgba(22, 18, 15, .95), rgba(12, 10, 8, .96)); box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+.c3-cbox.old.in { opacity: .62; }
+.c3-cbox:focus-visible { box-shadow: 0 0 0 2px rgba(231, 201, 154, .7), 0 12px 32px rgba(0, 0, 0, .42); }
+/* a tap on a card that is not meant to advance yet (tap:false): a soft opacity breath — no movement */
+.c3-cbox.c3-still { animation: c3Still .45s ease-out 1; }
+@keyframes c3Still { 0% { opacity: 1; } 35% { opacity: .8; } 100% { opacity: 1; } }
+/* name tag: a small amber lamp-dot + the name, quiet caps rhythm */
+.c3-cwho { display: inline-flex; align-items: center; gap: 7px; font-size: calc(12.5px * var(--ts, 1)); font-weight: 700; letter-spacing: .8px; color: #ecc996; margin-bottom: 5px; }
+.c3-cwho::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #e2ad6e; box-shadow: 0 0 8px rgba(226, 173, 110, .55); }
+.c3-ctext { font-size: calc(16px * var(--ts, 1)); line-height: 1.62; word-break: keep-all; overflow-wrap: anywhere; white-space: pre-line; min-height: 1.62em; letter-spacing: .1px; }
+/* situation card: the serif voice, a touch softer, centred, framed by two faint hairlines */
+.c3-cbox.scene { padding: 15px 20px 16px; text-align: center; background: linear-gradient(180deg, rgba(30, 25, 21, .9) 0%, rgba(16, 13, 11, .93) 100%); }
+.c3-cbox.scene::before { content: ''; position: absolute; left: 50%; top: 7px; width: 28px; height: 1px; transform: translateX(-50%); background: rgba(226, 173, 110, .45); }
+.c3-cbox.scene .c3-ctext { font-family: var(--serif, 'Gowun Batang', serif); color: #e4ddd2; font-size: calc(15.5px * var(--ts, 1)); line-height: 1.78; }
+/* {N}'s own said / sent line (a chip answer) — right side, no name tag; slate like a sent bubble at night */
+.c3-cbox.me { align-self: flex-end; max-width: 86%; padding: 10px 15px; border-radius: 18px 6px 18px 18px; background: linear-gradient(180deg, rgba(64, 76, 96, .93), rgba(44, 53, 70, .95));
+  border-color: rgba(170, 194, 228, .2); box-shadow: inset 0 1px 0 rgba(220, 232, 255, .1), 0 10px 26px rgba(0, 0, 0, .38); }
+.c3-cbox.me .c3-ctext { color: #edf2f9; font-size: calc(15px * var(--ts, 1)); }
 
 /* react: the compact card under the phone screen (show reactions) — the phone UI stays readable around it */
 .c3-card.react .c3-stack { left: 16px; right: 16px; }
-.c3-card.react .c3-cbox { padding: 10px 14px 11px; border-radius: 14px; background: rgba(22, 20, 18, .93); border-color: rgba(231, 201, 154, .2);
-  box-shadow: 0 8px 26px rgba(0, 0, 0, .5); }
+.c3-card.react .c3-cbox { padding: 10px 14px 11px; border-radius: 16px; background: linear-gradient(180deg, rgba(42, 33, 26, .95), rgba(24, 19, 15, .96)); border-color: rgba(231, 201, 154, .24);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 205, .1), 0 10px 28px rgba(0, 0, 0, .5); }
+.c3-card.react .c3-cbox.scene { padding: 12px 16px 12px; }
+.c3-card.react .c3-cbox.scene::before { top: 5px; }
 .c3-card.react .c3-ctext { font-size: calc(15px * var(--ts, 1)); }
 .c3-card.react .c3-cbox.scene .c3-ctext { font-size: calc(14.5px * var(--ts, 1)); }
 
 /* ---------------- chip sheets ---------------- */
+/* every chip is drawn alike (no chip looks recommended); only the edit chip carries its pen glyph */
 .c3-chipbox { flex: none; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
 .c3-chipbox:empty { display: none; }
-.c3-chips { display: flex; flex-direction: column; gap: 8px; pointer-events: auto; opacity: 0; transform: translateY(6px); transition: opacity .4s ease, transform .4s ease; }
+.c3-chips { display: flex; flex-direction: column; gap: 8px; pointer-events: auto; opacity: 0; transform: translateY(8px); transition: opacity .4s ease, transform .45s var(--e3-ease, ease); }
 .c3-chips.in { opacity: 1; transform: none; }
 .c3-chips.away { display: none; }
-.c3-chip { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; width: 100%; padding: 10px 16px 10px 18px;
-  border-radius: 24px; border: 1px solid rgba(255, 255, 255, .26); background: rgba(20, 20, 26, .92); color: #f2f2f4; text-align: left;
+.c3-chip { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 50px; width: 100%; padding: 11px 16px 11px 19px;
+  border-radius: 25px; border: 1px solid rgba(255, 228, 190, .24); background: linear-gradient(180deg, rgba(44, 36, 29, .94) 0%, rgba(26, 21, 17, .95) 100%); color: #f5efe7; text-align: left;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 205, .09), 0 6px 18px rgba(0, 0, 0, .34);
   font: inherit; font-size: calc(15px * var(--ts, 1)); line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; cursor: pointer;
-  -webkit-appearance: none; appearance: none; transition: background .15s, transform .1s; touch-action: manipulation; }
-.c3-chip:active { background: rgba(60, 60, 70, .95); transform: scale(.99); }
+  -webkit-appearance: none; appearance: none; transition: transform .18s ease; touch-action: manipulation; }
+.c3-chip:active { background: linear-gradient(180deg, rgba(70, 56, 44, .96), rgba(40, 32, 26, .96)); border-color: rgba(231, 201, 154, .4); transform: scale(.985); }
 .c3-chip:focus-visible { outline: 2px solid rgba(231, 201, 154, .75); outline-offset: 2px; }
-.c3-pen { flex: none; display: inline-flex; width: 20px; height: 20px; color: #e7c99a; opacity: .9; }
+.c3-pen { flex: none; display: inline-flex; width: 20px; height: 20px; color: #e7c99a; opacity: .85; }
 .c3-pen svg { width: 100%; height: 100%; }
 
-.c3-chipedit { display: none; pointer-events: auto; flex-direction: column; gap: 8px; padding: 10px; border-radius: 18px;
-  background: rgba(13, 13, 17, .94); border: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
-.c3-chipedit.on { display: flex; animation: c3In .3s ease both; }
-.c3-chipedit .fld.c3-chip-fld { min-height: 48px; padding: 11px 14px; align-items: flex-start; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere;
-  border-radius: 14px; background: #f4f4f6; border-color: #d6d6db; color: #111; font-size: calc(16px * var(--ts, 1)); line-height: 1.5; }
+.c3-chipedit { display: none; pointer-events: auto; flex-direction: column; gap: 10px; padding: 10px; border-radius: 22px;
+  background: linear-gradient(180deg, rgba(40, 32, 26, .95), rgba(20, 16, 13, .96)); border: 1px solid rgba(255, 228, 190, .14);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 205, .08), 0 12px 32px rgba(0, 0, 0, .45); }
+.c3-chipedit.on { display: flex; animation: c3In .4s ease both; }
+/* the editable line: cream notebook paper with a faint rule, warm ink */
+.c3-chipedit .fld.c3-chip-fld { min-height: 50px; padding: 12px 15px; align-items: flex-start; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere;
+  border-radius: 15px; background: linear-gradient(180deg, #fffaf2, #f4ecdf); border-color: rgba(120, 90, 50, .22); color: #1d1a16; font-size: calc(16px * var(--ts, 1)); line-height: 1.5;
+  box-shadow: inset 0 1px 2px rgba(90, 60, 30, .12), 0 1px 0 rgba(255, 236, 205, .08); }
 .c3-chipedit .fld.c3-chip-fld .fld-text { flex: 0 1 auto; min-width: 0; }
 .c3-chipedit .fld.c3-chip-fld .fld-caret { height: 1.3em; align-self: center; }
 .c3-chip-btns { display: flex; gap: 8px; }
-.c3-chip-keep, .c3-chip-send { flex: 1; min-height: 46px; padding: 0 14px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .18);
-  font: inherit; font-size: calc(15px * var(--ts, 1)); cursor: pointer; -webkit-appearance: none; appearance: none; touch-action: manipulation; }
-.c3-chip-keep { background: rgba(255, 255, 255, .06); color: #cfcfd4; }
-.c3-chip-send { flex: 1.4; background: #e9e4da; border-color: #e9e4da; color: #1a1712; font-weight: 700; }
+.c3-chip-keep, .c3-chip-send { flex: 1; min-height: 48px; padding: 0 14px; border-radius: 15px; border: 1px solid rgba(255, 228, 190, .16);
+  font: inherit; font-size: calc(15px * var(--ts, 1)); cursor: pointer; -webkit-appearance: none; appearance: none; touch-action: manipulation; transition: transform .18s ease, opacity .4s ease; }
+.c3-chip-keep { background: linear-gradient(180deg, rgba(64, 52, 42, .6), rgba(34, 28, 23, .75)); color: #ddd3c6; box-shadow: inset 0 1px 0 rgba(255, 236, 205, .08); }
+.c3-chip-send { flex: 1.4; background: linear-gradient(180deg, #b07d50 0%, #8a5d3b 48%, #6c462c 100%); border-color: rgba(255, 214, 160, .3); color: #fff8ec; font-weight: 700; letter-spacing: .5px;
+  text-shadow: 0 1px 0 rgba(60, 30, 10, .35); box-shadow: inset 0 1px 0 rgba(255, 236, 205, .38), inset 0 -1px 0 rgba(40, 20, 8, .3), 0 6px 18px rgba(196, 138, 82, .2); }
 .c3-chip-send.off { opacity: .4; }
 .c3-chip-keep:active, .c3-chip-send:active { transform: scale(.98); }
 @keyframes c3In { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -86,13 +104,20 @@
 #phone.c3-cards-up:not(.kb-open) .c2-subs { bottom: calc(var(--c3-ch, 0px) + 12px); }
 #phone.c3-cards-up:not(.kb-open) .c2-mono { bottom: calc(var(--c3-ch, 0px) + 64px); transition: bottom .25s ease; }
 /* the band sits above the bottom controls (dock, green call button, 음소거) on the phone apps; white text on a darker backing over the call screen */
-.c2-subs { bottom: calc(var(--safe-bot, 0px) + 128px); }
+.c2-subs { bottom: calc(var(--safe-bot, 0px) + 144px); }   /* clear of the home dock (its labels included) and the app bottom bars */
+/* the ringing-phone close-up: the band moves to the top of the picture so the phone's screen stays visible (content / timing unchanged) */
+#phone:has([data-qa="room.eye"][data-closeup^="c3_phone_ring"]) .c2-subs, #phone.c3-cards-up:not(.kb-open):has([data-qa="room.eye"][data-closeup^="c3_phone_ring"]) .c2-subs { top: max(64px, calc(var(--sb-h, 30px) + 60px)); bottom: auto; }
 .c2-mono { bottom: calc(var(--safe-bot, 0px) + 188px); }
+/* ep3 bands: warm night glass with a hairline (reads over white app screens and dark photos alike) */
+body.ep3 .c2-sub { background: rgba(20, 15, 11, .74); border: 1px solid rgba(255, 228, 190, .1); border-radius: 12px; padding: 6px 14px; color: #fbf6ee; font-size: calc(14px * var(--ts, 1));
+  box-shadow: inset 0 1px 0 rgba(255, 236, 205, .06), 0 6px 18px rgba(0, 0, 0, .3); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+body.ep3 .c2-mono-line:not(.c3-recap) { background: rgba(22, 16, 12, .7); border: 1px solid rgba(255, 228, 190, .08); border-radius: 14px; padding: 7px 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .25); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 #phone:has(.sh3-call:not([hidden])) .c2-mono-line, #phone:has(.sh3-call:not([hidden])) .c2-sub { color: #fff; background: rgba(0, 0, 0, .84); }
 /* the recap (지난 이야기 — §3.0 · §4.0 R1): notebook handwriting on the monologue channel, over the flow's black scene.
    Gaegu — never the hand the series gives to him (§0.3 D30). */
-.c2-mono-line.c3-recap { font-family: 'Gaegu', 'Gamja Flower', cursive; font-size: calc(22px * var(--ts, 1)); line-height: 1.55; letter-spacing: 0;
-  color: rgba(244, 238, 226, .96); background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+.c2-mono-line.c3-recap { font-family: 'Gaegu', 'Gamja Flower', cursive; font-size: calc(22px * var(--ts, 1)); line-height: 1.6; letter-spacing: .2px;
+  color: rgba(246, 236, 218, .97); background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 22px rgba(217, 168, 115, .18);
   padding: 4px 6px; max-width: 340px; }
 
 /* ---------------- DEBUG meter (z 900 — G.DEBUG only) ---------------- */
@@ -110,4 +135,5 @@
 @media (prefers-reduced-motion: reduce) {
   .c3-cbox, .c3-chips, .c3-stack { transition: opacity .4s ease; transform: none !important; }
   .c3-chipedit.on { animation: none; }
+  .c3-cbox.c3-still { animation: none; }
 }

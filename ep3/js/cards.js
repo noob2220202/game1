@@ -211,7 +211,12 @@
     const canTap = st.tap !== false;
     let skipReveal = false, skipGap = false, revealed = false;
     job.tap = () => { if (!canTap) return; if (!revealed) skipReveal = true; else skipGap = true; };
-    const onTap = (e) => { if (e && e.type === 'keydown') { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); } job.tap(); };
+    const onTap = (e) => {
+      if (e && e.type === 'keydown') { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); }
+      // visual only: a tap:false card answers with a soft opacity breath (core3.css .c3-still) — the advance rule is unchanged
+      if (!canTap) { box.classList.remove('c3-still'); void box.offsetWidth; box.classList.add('c3-still'); clearTimeout(box._stillT); box._stillT = setTimeout(() => box.classList.remove('c3-still'), 450); }
+      job.tap();
+    };
     box.addEventListener('click', onTap);
     box.addEventListener('keydown', onTap);
     // reveal (70 ms/char · '…' run = one 1.2 s pause)

@@ -155,6 +155,19 @@ exports.groups = [
       await H.ev(() => window.haru.time(1));
     } },
   ] },
+  /* agent E (flow polish): failure dialog, recap, cold-open "eyes adjusting", pause from the game, credits at rest */
+  { id: 'eflow', query: '', steps: [
+    { name: 'soundcard', run: async (H, shot) => { await H.waitFor('title.start'); await H.tap('title.start', { after: 1400 }); await H.tap('warn.ok', { after: 1500 }); await H.waitFor('ear.ok'); await H.tap('ear.none', { after: 900 }); await shot(); await H.tap('ear.silent', { after: 900 }); } },
+    { name: 'recap', run: async (H, shot) => { await H.tap('ear.start', { after: 2600 }); if (await H.count('recap.skip')) { await shot(); await H.tapIf('recap.skip', 800, 300); } } },
+    { name: 'cold', run: async (H, shot) => { await H.ev(() => { const t0 = Date.now(); return new Promise((r) => { const f = () => (document.querySelector('.fl3-cold') || Date.now() - t0 > 8000 ? r() : setTimeout(f, 50)); f(); }); }); await H.sleep(2500); await shot('a'); await H.sleep(2600); await shot('b'); } },
+    { name: 'pause', run: async (H, shot) => { await H.waitFor('room.eye', 20000); await H.sleep(2000); await H.ev(() => window.G.scenes.pause()); await H.sleep(900); await shot(); await H.ev(() => { const b = document.querySelector('.fl3-pause-in'); if (b) b.scrollTop = 9999; }); await H.sleep(300); await shot('bottom'); await H.tapIf('pause.resume', 800, 600); } },
+  ] },
+  { id: 'ecred', query: 'jump=END', steps: [
+    { name: 'credits', run: async (H, shot) => {
+      await H.ev(() => window.haru.time(10)); const t0 = Date.now();
+      while (Date.now() - t0 < 150000 && !(await H.count('credits.skip'))) { if (await H.count('end.next')) { await H.ev(() => window.haru.time(1)); await H.tapIf('end.next', 1500, 400); continue; } await H.tapIf('chip.send', 300, 300); const q = await first(H, 'chip.opt:'); if (q) await H.tapIf(q, 800, 300); await H.tapIf('card.next', 300, 200); await H.sleep(200); }
+      await H.ev(() => window.haru.time(1)); await H.sleep(3800); await shot(); await H.tapIf('credits.skip', 1500, 1200); await H.waitFor('check.continue', 8000).catch(() => {}); await H.sleep(1800); await shot('check'); } },
+  ] },
   { id: 'hook', query: 'jump=HOOK', steps: [
     { name: 'hook', run: async (H, shot) => { await H.sleep(4000); await shot('a'); await H.sleep(5000); await shot('b'); } },
   ] },
