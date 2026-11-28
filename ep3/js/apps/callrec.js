@@ -88,6 +88,40 @@
     del: '<svg viewBox="0 0 24 24"><path d="M9 5h11v14H9l-6-7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9l5 6M17 9l-5 6" stroke="currentColor" stroke-width="1.6"/></svg>',
     mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 11.5a6 6 0 0012 0M12 17.5v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
   };
+  /* decorative glyphs (polish — shapes only, no words): row icons, direction arrows, blocked-list circles */
+  const HANDSET = 'M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z';
+  const GLY = {
+    block: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.8 17.2L17.2 6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    rec: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="currentColor"/></svg>',
+    spam: '<svg viewBox="0 0 24 24"><path d="M12 3.2l7 2.8v5.2c0 4.4-2.9 7.9-7 9.6-4.1-1.7-7-5.2-7-9.6V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    reject: '<svg viewBox="0 0 24 24"><path d="M5 5.5h14a1.5 1.5 0 011.5 1.5v8.5A1.5 1.5 0 0119 17h-7.5L7 20.5V17H5a1.5 1.5 0 01-1.5-1.5V7A1.5 1.5 0 015 5.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    ring: '<svg viewBox="0 0 24 24"><path d="M6.5 16.5V11a5.5 5.5 0 0111 0v5.5l1.5 1.5H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20.2a2.2 2.2 0 004 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    list: '<svg viewBox="0 0 24 24"><path d="M4 12h1.5M7.5 8.5v7M11 5.5v13M14.5 8v8M18 10.5v3M20.5 12h-.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    which: '<svg viewBox="0 0 24 24"><path d="' + HANDSET + '" fill="currentColor" transform="translate(1.5 1.5) scale(.85)"/></svg>',
+    unknown: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 20c.6-3.7 3.4-5.6 7-5.6s6.4 1.9 7 5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    add: '<svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    calls: '<svg viewBox="0 0 24 24"><path d="' + HANDSET + '" fill="currentColor" transform="translate(1.2 1.6) scale(.82)"/><path d="M15 4.5l5 5M20 4.5l-5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+    msgs: '<svg viewBox="0 0 24 24"><path d="M12 4.5c4.7 0 8.5 3 8.5 6.8S16.7 18 12 18c-.9 0-1.8-.1-2.6-.3L5.2 20l.9-3.6C4.4 15.1 3.5 13.3 3.5 11.3 3.5 7.5 7.3 4.5 12 4.5z" fill="currentColor"/><path d="M9.6 9l4.8 4.6M14.4 9l-4.8 4.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    in: '<svg viewBox="0 0 24 24"><path d="M17 7L8 16M8 9.5V16h6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    out: '<svg viewBox="0 0 24 24"><path d="M7 17l9-9M9.5 8H16v6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    text: '<svg viewBox="0 0 24 24"><path d="M3.5 12h1M6.5 9v6M9.5 6.5v11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13 7.5h7.5M13 12h7.5M13 16.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.3" fill="currentColor"/></svg>',
+  };
+  const ico = (k) => (k && GLY[k] ? el('i.cr3-ico.k-' + k, { html: GLY[k], 'aria-hidden': 'true' }) : null);
+  const card = (...kids) => el('div.cr3-card', null, ...kids);
+  /** avatar: the real photo when the data names one (G.e3.img), else the first letter on a warm hue picked from the name */
+  const HUES = ['amber', 'terra', 'olive', 'rose', 'slate', 'plum'];
+  const imgOf = (k) => { try { if (k && G.e3 && G.e3.img) return G.e3.img(k) || ''; } catch (e) {} return (k && G.IMG && G.IMG[k]) || ''; };
+  function avatar(name, key, cls) {
+    const nm = String(T(name) || '').replace(/[^\p{L}\p{N}]/gu, '');
+    let h = 0; for (const ch of nm) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+    const box = el('span.cr3-av' + (cls ? '.' + cls : '') + '.h-' + HUES[h % HUES.length], { 'aria-hidden': 'true' });
+    const initial = () => { box.innerHTML = ''; box.classList.add('ini'); box.appendChild(el('b', null, Array.from(nm)[0] || '')); };
+    const src = imgOf(key);
+    if (src) { const im = el('img', { src, alt: '', draggable: 'false' }); im.onerror = () => initial(); box.appendChild(im); } else initial();
+    return box;
+  }
+  const recAvatar = (rec, cls) => avatar(rec.who, rec.avatar, cls);
 
   /* ---------------- screens (shell G.ui.screen · data-scr per ARCH_EP3 §5.10 mapping) ---------------- */
   const SCR = { settings: 'callrec.settings', 'settings.spam': 'callrec.settings.spam', 'settings.reject': 'callrec.settings.reject', 'settings.ring': 'callrec.settings.ring',
@@ -118,7 +152,7 @@
   const rowBtn = (qa, label, value, onClick, o) => {
     o = o || {};
     const b = el(onClick ? 'button.cr3-row' : 'div.cr3-row.plain', { type: onClick ? 'button' : null, 'data-qa': qa || null, onclick: onClick ? () => { sfx('tap'); onClick(); } : null },
-      el('span.cr3-row-t', null, T(label)), value != null && value !== '' ? el('span.cr3-row-v', null, T(value)) : null, o.tail || null, onClick && o.chev !== false ? el('i.cr3-chev', { html: SVG.chev }) : null);
+      ico(o.icon), el('span.cr3-row-t', null, T(label)), value != null && value !== '' ? el('span.cr3-row-v', null, T(value)) : null, o.tail || null, onClick && o.chev !== false ? el('i.cr3-chev', { html: SVG.chev }) : null);
     return b;
   };
   function toggle(on, qa, fn) {
@@ -358,7 +392,8 @@
   }
   function moreSheet(id) {
     const m = UI().more || [];
-    return sheet({ buttons: [['text', m[0], 'rec.more.text'], ['detail', m[1], 'rec.more.detail']] }).then((v) => {
+    return sheet({ buttons: [['text', m[0], 'rec.more.text'], ['detail', m[1], 'rec.more.detail']], cls: 'cr3-moresh',
+      mount: (fin, box) => { [['rec.more.text', 'text'], ['rec.more.detail', 'info']].forEach(([q, g]) => { const n = box.querySelector('[data-qa="' + q + '"]'); if (n) n.insertBefore(ico(g), n.firstChild); }); } }).then((v) => {
       if (v === 'text') CR.openText(id);
       else if (v === 'detail') detailSheet(id);
     });
@@ -373,7 +408,8 @@
   }
   function detailSheet(id) {
     const rec = recById(id); if (!rec) return;
-    const body = el('div.cr3-kvs', null, detailRows(rec).map((r) => el('div.cr3-kv', null, el('span', null, T(r[0])), el('b', null, T(r[1])))));
+    const body = el('div.cr3-kvs', null, el('div.cr3-kvhead', null, recAvatar(rec, 'md'), el('b', null, titleOf(rec))),
+      el('div.cr3-kvcard', null, detailRows(rec).map((r) => el('div.cr3-kv', null, el('span', null, T(r[0])), el('b', null, T(r[1]))))));
     sheet({ body, scr: 'callrec.player.info', cls: 'cr3-info' });
   }
   const subOf = (rec) => {
@@ -396,15 +432,15 @@
       }
       return a * (0.75 + 0.25 * Math.abs(Math.sin(i * 12.9898)));
     });
-    const bars = shape.map((a) => el('i', { style: { height: Math.max(4, Math.round(a * 100)) + '%' } }));
-    box.append(...bars);
+    const boxes = Array.isArray(box) ? box : [box];   // polish: the same bars drawn twice (unplayed layer + clipped played layer)
+    const sets = boxes.map((bx) => { const bars = shape.map((a) => el('i', { style: { height: Math.max(4, Math.round(a * 100)) + '%' } })); bx.append(...bars); return bars; });
     bufP(rec).then((buf) => {
-      if (!buf || !box.isConnected) return;
+      if (!buf || !boxes[0].isConnected) return;
       try {
         const ch = buf.getChannelData(0), step = Math.max(1, Math.floor(ch.length / N));
         let mx = 0; const pk = [];
         for (let i = 0; i < N; i++) { let m = 0; for (let j = i * step; j < Math.min(ch.length, (i + 1) * step); j += 8) { const v = Math.abs(ch[j]); if (v > m) m = v; } pk.push(m); if (m > mx) mx = m; }
-        if (mx > 0) pk.forEach((m, i) => { bars[i].style.height = Math.max(4, Math.round(Math.pow(m / mx, 0.7) * 100)) + '%'; });
+        if (mx > 0) pk.forEach((m, i) => { const h = Math.max(4, Math.round(Math.pow(m / mx, 0.7) * 100)) + '%'; sets.forEach((bars) => { bars[i].style.height = h; }); });
       } catch (e) {}
     });
   }
@@ -417,22 +453,31 @@
     const loadL = el('div.cr3-loading');
     const sub = el('div.cr3-psub');
     const wave = el('div.cr3-wave'); const cursor = el('i.cr3-wave-cur');
-    const waveBox = el('div.cr3-wavebox', null, wave, cursor);
-    waveBars(rec, wave);
+    const waveOn = el('div.cr3-wave.played', { 'aria-hidden': 'true' });
+    const waveBox = el('div.cr3-wavebox', null, wave, waveOn, cursor);
+    waveBars(rec, [wave, waveOn]);
     const sl = slider(id, 'rec.seek', () => rec.dur, (t) => scrubTo(id, t));
     sl._onPreview = (t) => { if (t != null) timeL.textContent = mss(t); };
     const playB = el('button.cr3-pbtn', { type: 'button', 'aria-label': '재생', 'data-qa': 'rec.play', html: SVG.play });
     playB.addEventListener('click', () => { sfx('tap'); togglePlay(id); });
     const moreB = el('button.cr3-ib', { type: 'button', 'aria-label': '더보기', 'data-qa': 'rec.more', html: SVG.moreH, onclick: (e) => { e.stopPropagation(); sfx('tap'); moreSheet(id); } });
+    // now-playing card: artwork (photo / initial) · title + meta · waveform panel (played / unplayed split + playhead) · scrubber · times · ▶
+    const artSrc = imgOf(rec.avatar);
+    const art = el('div.cr3-art' + (artSrc ? '.photo' : ''), { 'aria-hidden': 'true' },
+      artSrc ? el('i.cr3-art-bg', { style: { backgroundImage: 'url("' + artSrc + '")' } }) : null, recAvatar(rec, 'xl'));
     const body = el('div.cr3-player', null,
+      art,
       el('div.cr3-ptitle', null, el('b', null, titleOf(rec)), el('small', null, subLine(rec))),
-      waveBox, el('div.cr3-ptime', null, timeL, el('span', null, ' / '), timeR), sl, el('div.cr3-pctl', null, playB), loadL, sub);
+      el('div.cr3-wpanel', null, waveBox), sl, el('div.cr3-ptime', null, timeL, el('span', null, ' / '), timeR), el('div.cr3-pctl', null, playB), loadL, sub);
     const scr = screen('rec.player', '', body, { right: [moreB], cls: 'cr3-playerv' });
     const v = { id, node: scr, kind: 'player', update() {
       const pos = curPos(id), pl = isPlaying(id), ld = P.id === id && P.h && P.h.loading && P.h.loading();
       if (!sl.dragging()) timeL.textContent = mss(pos);
       sl.show(pos);
-      cursor.style.left = clamp(pos / rec.dur, 0, 1) * 100 + '%';
+      const pc = clamp(pos / rec.dur, 0, 1) * 100;
+      cursor.style.left = pc + '%';
+      waveOn.style.clipPath = 'inset(0 ' + (100 - pc) + '% 0 0)';
+      body.classList.toggle('on', pl);
       playB.innerHTML = pl ? SVG.pause : SVG.play; playB.setAttribute('aria-label', pl ? '일시정지' : '재생');
       loadL.textContent = ld ? T(UI().loading || '{$loading}') : '';
       const inHum = rec.id !== 'sea0333' || (rec.hum || []).some(([a, b]) => pos >= a && pos < b);
@@ -462,9 +507,9 @@
     function build() {
       box.innerHTML = '';
       const d = pd(rec.d);
-      box.appendChild(el('div.cr3-thead', null,
+      box.appendChild(el('div.cr3-thead', null, recAvatar(rec, 'sm'), el('div.cr3-thead-t', null,
         el('b', null, T(rec.textHead || `${rec.who} · ${mss(rec.dur)}`)),
-        el('span', null, d ? `${fmtDay(rec.d)} ${fmt12(rec.hm)}` : '')));
+        el('span', null, d ? `${fmtDay(rec.d)} ${fmt12(rec.hm)}` : ''))));
       const list = el('div.cr3-lines');
       rows = (rec.lines || []).map((ln) => {
         const sp = ln.sp === 'me' ? T(UI().me || '나') : ln.sp === 'them' ? T(rec.who) : '';
@@ -473,7 +518,7 @@
           const full = T(ln.text), w = T(ln.lowWord), i = full.indexOf(w);
           txt = i >= 0 ? el('span.cr3-lt', null, full.slice(0, i), el('span.cr3-low', null, w), full.slice(i + w.length)) : el('span.cr3-lt', null, full);
         } else txt = el('span.cr3-lt' + (ln.low ? '.cr3-low' : ''), null, T(ln.text));
-        const r = el('button.cr3-line' + (ln.end ? '.end' : ''), { type: 'button', 'data-qa': 'rec.line:' + ln.t }, el('span.cr3-lts', null, mss(ln.t)), el('span.cr3-lsp', null, sp), txt);
+        const r = el('button.cr3-line' + (ln.end ? '.end' : '') + (ln.sp ? '.sp-' + ln.sp : ''), { type: 'button', 'data-qa': 'rec.line:' + ln.t }, el('span.cr3-lts', null, mss(ln.t)), el('span.cr3-lsp', null, sp), txt);
         r.addEventListener('click', () => {
           r.classList.add('press'); setTimeout(() => r.classList.remove('press'), 120);
           if (ln.end) return;
@@ -512,7 +557,7 @@
     }
     function converting() {
       box.innerHTML = ''; foot.innerHTML = '';
-      box.appendChild(el('div.cr3-conv', null, el('i.cr3-spin'), el('span', null, T(UI().converting || '{$converting}'))));
+      box.appendChild(el('div.cr3-conv', null, el('div.cr3-convg', { 'aria-hidden': 'true' }, el('i.cr3-spin'), el('i.cr3-convi', { html: GLY.text })), el('span', null, T(UI().converting || '{$converting}'))));
     }
     textNode = scr;
     push(scr, { onClose: () => { offs.forEach((f) => f && f()); if (v) views.delete(v); if (textScr && textScr.scr === scr) textScr = null; if (textNode === scr) textNode = null; emit('rec:text', { id, open: false }); setTimeout(() => releaseBuf(id), 0); } });
@@ -532,8 +577,12 @@
     return parts.map((t, i) => el('span.cr3-tok', null, i ? '· ' + t : t + (parts.length > 1 ? ' ' : '')));
   }
   function recRow(rec, scr) {
+    const av = recAvatar(rec, 'row');
+    av.appendChild(el('span.cr3-eq', { 'aria-hidden': 'true' }, el('i'), el('i'), el('i')));
     const main = el('button.cr3-ritem', { type: 'button', 'data-qa': 'rec.item:' + rec.id },
-      el('span.cr3-rname', null, titleToks(rec)), el('span.cr3-rhm', null, fmt12(rec.hm)), el('span.cr3-rdur', null, mss(rec.dur)));
+      av, el('span.cr3-rbody', null, el('span.cr3-rname', null, titleToks(rec)),
+        el('span.cr3-rsub', null, ico(rec.dir === 'out' ? 'out' : 'in'), el('span.cr3-rhm', null, fmt12(rec.hm)))),
+      el('span.cr3-rdur', null, mss(rec.dur)));
     main.addEventListener('click', () => { if (main._lp) { main._lp = false; return; } sfx('tap'); CR.openPlayer(rec.id); });
     let lpT = 0;
     main.addEventListener('pointerdown', () => { clearTimeout(lpT); lpT = setTimeout(() => { main._lp = true; sfx('tap'); moreSheet(rec.id); }, 600); });
@@ -543,7 +592,12 @@
     return el('div.cr3-rrow', { dataset: { rec: rec.id } }, main, more);
   }
   function recList(box, scr) {
-    groups(RECS()).forEach((g) => { box.appendChild(el('div.cr3-day', null, fmtDay(g.d))); g.items.forEach((r) => box.appendChild(recRow(r, scr))); });
+    const rows = [];
+    groups(RECS()).forEach((g) => { box.appendChild(el('div.cr3-day', null, fmtDay(g.d))); box.appendChild(card(g.items.map((r) => { const n = recRow(r, scr); rows.push(n); return n; }))); });
+    // the row of the recording that is playing right now carries a quiet equaliser in its avatar (display only)
+    if (!rows.length) return;
+    const v = { id: null, node: rows[0], kind: 'list', update() { const pid = P.id && isPlaying(P.id) ? P.id : null; rows.forEach((n) => n.classList.toggle('on', !!pid && n.dataset.rec === pid)); } };
+    views.add(v); v.update();
   }
   CR.openList = function (o) {
     o = o || {};
@@ -584,16 +638,17 @@
   function openSettings() {
     const u = UI();
     const go = { block: () => CR.open('block'), rec: () => CR.open('rec.settings'), spam: () => CR.open('settings.spam'), reject: () => CR.open('settings.reject'), ring: () => CR.open('settings.ring') };
-    const body = el('div.cr3-rows', null, (u.settings || []).map(([k, l]) => rowBtn('callrec.row:' + k, l, null, go[k])));
+    const rows = (u.settings || []).map(([k, l]) => rowBtn('callrec.row:' + k, l, null, go[k], { icon: k }));
+    const body = el('div.cr3-rows', null, card(rows.slice(0, 3)), rows.length > 3 ? card(rows.slice(3)) : null);
     push(screen('settings', u.settingsTitle || '', body));
   }
   function openSpamSettings() {
     const u = UI(), r = u.spamRow || [];
-    const body = el('div.cr3-rows', null, rowBtn('callrec.spam.row', r[0], r[1], () => CR.open('block.spam')));
+    const body = el('div.cr3-rows', null, card(rowBtn('callrec.spam.row', r[0], r[1], () => CR.open('block.spam'), { icon: 'spam' })));
     push(screen('settings.spam', u.spamTitle || '', body));
   }
-  function openReject() { const u = UI(); push(screen('settings.reject', u.rejectTitle || '', el('div.cr3-rows', null, (u.reject || []).map((t) => rowBtn(null, t, null, null))))); }
-  function openRing() { const u = UI(); push(screen('settings.ring', u.ringTitle || '', el('div.cr3-rows', null, (u.ring || []).map(([k, val]) => rowBtn(null, k, val, null))))); }
+  function openReject() { const u = UI(); push(screen('settings.reject', u.rejectTitle || '', el('div.cr3-rows', null, card((u.reject || []).map((t) => rowBtn(null, t, null, null)))))); }
+  function openRing() { const u = UI(); push(screen('settings.ring', u.ringTitle || '', el('div.cr3-rows', null, card((u.ring || []).map(([k, val]) => rowBtn(null, k, val, null)))))); }
   function openRecSettings() {
     const u = UI(), rs = u.recSettings || [];
     const vars = CMV();
@@ -602,13 +657,13 @@
     setL(CR.setting('recAuto'));
     const tg = toggle(CR.setting('recAuto'), 'settings.toggle:recAuto', (on) => { CR.setting('recAuto', on); setL(on); });
     const whichV = el('span.cr3-row-v', null, T(vars.recWhich || (rs[1] || [])[1]));
-    const body = el('div.cr3-rows', null,
-      el('div.cr3-row.plain', null, el('span.cr3-row-t', null, T((rs[0] || [])[0])), stateL, tg),
+    const body = el('div.cr3-rows', null, card(
+      el('div.cr3-row.plain', null, ico('rec'), el('span.cr3-row-t', null, T((rs[0] || [])[0])), stateL, tg),
       rowBtn('callrec.rec.which', (rs[1] || [])[0], null, () => {
         const opts = u.recWhich || [];
         sheet({ buttons: opts.map((o, i) => ['w' + i, o, 'callrec.rec.which:' + i]) }).then((val) => { if (!val) return; const t = opts[+String(val).slice(1)]; CMV().recWhich = t; save(); whichV.textContent = T(t); });
-      }, { tail: whichV }),
-      rowBtn('callrec.row:list', (rs[2] || [])[0], null, () => CR.open('rec.list')));
+      }, { tail: whichV, icon: 'which' })),
+      card(rowBtn('callrec.row:list', (rs[2] || [])[0], null, () => CR.open('rec.list'), { icon: 'list' })));
     push(screen('rec.settings', u.recTitle || '', body));
   }
 
@@ -630,17 +685,19 @@
     const scr = screen('block', b.title || '', box);
     function render() {
       box.innerHTML = '';
-      box.appendChild(rowBtn('block.add', label('add'), null, () => addSheet(render), { tail: el('i.cr3-plus', { html: SVG.plus }), chev: false }));
-      box.appendChild(el('div.cr3-row.plain', null, el('span.cr3-row-t', null, T(label('unknown'))), toggle(CR.setting('unknownBlock'), 'block.unknown', (on) => CR.setting('unknownBlock', on))));
-      box.appendChild(rowBtn('block.spam', label('spam'), (b.block || {}).spamOn, () => CR.open('block.spam')));
-      box.appendChild(rowBtn('block.calls', label('calls'), String((b.calls || []).length), () => CR.open('block.calls')));
-      box.appendChild(rowBtn('block.msgs', label('msgs'), String(CR.blocked.messages().length), () => CR.open('block.msgs')));
+      box.appendChild(card(rowBtn('block.add', label('add'), null, () => addSheet(render), { icon: 'add', chev: false })));
+      box.appendChild(card(
+        el('div.cr3-row.plain', null, ico('unknown'), el('span.cr3-row-t', null, T(label('unknown'))), toggle(CR.setting('unknownBlock'), 'block.unknown', (on) => CR.setting('unknownBlock', on))),
+        rowBtn('block.spam', label('spam'), (b.block || {}).spamOn, () => CR.open('block.spam'), { icon: 'spam' })));
+      box.appendChild(card(
+        rowBtn('block.calls', label('calls'), String((b.calls || []).length), () => CR.open('block.calls'), { icon: 'calls' }),
+        rowBtn('block.msgs', label('msgs'), String(CR.blocked.messages().length), () => CR.open('block.msgs'), { icon: 'msgs' })));
       const m = mine();
-      if (!m.length) box.appendChild(el('div.cr3-none', null, T((b.block || {}).none || '{$noBlocked}')));
+      if (!m.length) box.appendChild(el('div.cr3-none', null, el('i', { html: GLY.block, 'aria-hidden': 'true' }), el('span', null, T((b.block || {}).none || '{$noBlocked}'))));
       else {
         box.appendChild(el('div.cr3-day', null, T(b.mineHead || '')));
-        m.forEach((num, i) => box.appendChild(el('div.cr3-row.plain', null, el('span.cr3-row-t', null, fmtNum(num)),
-          el('button.cr3-ib', { type: 'button', 'aria-label': '해제', 'data-qa': 'block.mine.del:' + i, html: SVG.x, onclick: () => { sfx('tap'); mine().splice(i, 1); save(); render(); } }))));
+        box.appendChild(card(m.map((num, i) => el('div.cr3-row.plain', null, el('i.cr3-bico.sm', { html: GLY.calls, 'aria-hidden': 'true' }), el('span.cr3-row-t.num', null, fmtNum(num)),
+          el('button.cr3-ib', { type: 'button', 'aria-label': '해제', 'data-qa': 'block.mine.del:' + i, html: SVG.x, onclick: () => { sfx('tap'); mine().splice(i, 1); save(); render(); } })))));
       }
     }
     render();
@@ -671,16 +728,18 @@
   }
   function openBlockSpam() {
     const b = BL(), s = b.spamScreen || [];
-    const body = el('div.cr3-rows', null, el('div.cr3-desc', null, T(s[0] || '')), s[1] ? rowBtn(null, s[1][0], s[1][1], null) : null);
+    const body = el('div.cr3-rows', null, card(el('div.cr3-desc', null, ico('spam'), el('span', null, T(s[0] || '')))), s[1] ? card(rowBtn(null, s[1][0], s[1][1], null)) : null);
     push(screen('block.spam', b.spamTitle || '', body));
   }
   function openBlockedCalls() {
     const b = BL();
     const box = el('div.cr3-blist');
-    const scr = screen('block.calls', b.callsTitle || '', box, { cls: 'cr3-blockedv' });
+    const scr = screen('block.calls', b.callsTitle || '', el('div.cr3-bwrap', null, box), { cls: 'cr3-blockedv' });
     const rowsEl = CR.blocked.calls().map((c) => {
       const r = el('button.cr3-brow', { type: 'button', 'data-qa': 'block.row:' + c.i },
-        el('span.cr3-bd', null, fmtDay(c.d)), el('span.cr3-bt', null, fmt12(c.hm)), el('span.cr3-bn', null, c.number), el('span.cr3-btag', null, T(c.tag)));
+        el('i.cr3-bico', { html: GLY.calls, 'aria-hidden': 'true' }),
+        el('span.cr3-bmain', null, el('span.cr3-bd', null, fmtDay(c.d)),
+          el('span.cr3-bsub', null, el('span.cr3-bn', null, c.number), el('span.cr3-bt', null, fmt12(c.hm)), el('span.cr3-btag', null, T(c.tag)))));
       r.addEventListener('click', () => { sfx('tap'); CR.open('block.call', { i: c.i }); });
       box.appendChild(r);
       return r;
@@ -695,15 +754,18 @@
   }
   function openBlockedNumber() {
     const b = BL();
-    const body = el('div.cr3-bnum', null, el('b', null, b.number), el('div.cr3-kv', null, el('span', null, T(b.reasonKey || '')), el('b', null, T(b.reason || ''))));
+    const body = el('div.cr3-bnum', null, el('i.cr3-bico.lg', { html: GLY.calls, 'aria-hidden': 'true' }), el('b', null, b.number),
+      card(el('div.cr3-kv', null, el('span', null, T(b.reasonKey || '')), el('b', null, T(b.reason || '')))));
     push(screen('block.call', '', body));
   }
   function msgRow(m, i, o) {
     o = o || {};
     const when = m.label ? T(m.label) : fmtDay(m.d);
     const r = el(o.static ? 'div.cr3-mrow' : 'button.cr3-mrow', { type: o.static ? null : 'button', 'data-qa': o.static ? null : 'block.msg:' + i },
-      el('span.cr3-mtop', null, el('span.cr3-md', null, when), el('span.cr3-mn', null, m.number + ' ' + T(BL().msgTag || ''))),
-      el('span.cr3-mt', null, T(m.text)));
+      el('i.cr3-bico', { html: GLY.msgs, 'aria-hidden': 'true' }),
+      el('span.cr3-mbody', null,
+        el('span.cr3-mtop', null, el('span.cr3-md', null, when), el('span.cr3-mn', null, m.number + ' ' + T(BL().msgTag || ''))),
+        el('span.cr3-mt', null, T(m.text))));
     if (!o.static) r.addEventListener('click', () => { sfx('tap'); CR.open('block.msg', { i }); });
     return r;
   }
@@ -711,11 +773,14 @@
     const b = BL();
     const box = el('div.cr3-blist');
     CR.blocked.messages().forEach((m, i) => box.appendChild(msgRow(m, i)));
-    push(screen('block.msgs', b.msgsTitle || '', box, { cls: 'cr3-blockedv' }));
+    push(screen('block.msgs', b.msgsTitle || '', el('div.cr3-bwrap', null, box), { cls: 'cr3-blockedv' }));
   }
   function openBlockedMsg(i) {
     const m = CR.blocked.messages()[i | 0]; if (!m) return;
-    const body = el('div.cr3-bmsg', null, el('span.cr3-md', null, m.label ? T(m.label) : fmtDay(m.d)), el('b', null, m.number + ' ' + T(BL().msgTag || '')), el('p', null, T(m.full || m.text)));
+    const body = el('div.cr3-bmsg', null,
+      el('div.cr3-bmhead', null, el('i.cr3-bico', { html: GLY.msgs, 'aria-hidden': 'true' }),
+        el('div.cr3-bmht', null, el('b', null, m.number + ' ' + T(BL().msgTag || '')), el('span.cr3-md', null, m.label ? T(m.label) : fmtDay(m.d)))),
+      el('p', null, T(m.full || m.text)));
     push(screen('block.msg', '', body));
   }
   /** 06:10 hook cut — the C8 layout in room's screen node (standard UI), push = silent 0.5 s slide (§3.16 · §4.12.5) */
@@ -724,7 +789,8 @@
     if (!node) return { push: () => Promise.resolve() };
     const b = BL();
     const list = el('div.cr3-blist');
-    const root = el('div.cr3-hookscr' + (o.hook ? '.hook' : ''), { 'data-scr': 'callrec.blockedMsgs' }, el('div.cr3-hhead', null, T(b.msgsTitle || '')), list);
+    const root = el('div.cr3-hookscr' + (o.hook ? '.hook' : ''), { 'data-scr': 'callrec.blockedMsgs' },
+      el('div.cr3-hhead', null, el('i.cr3-hback', { html: SVG.chev, 'aria-hidden': 'true' }), el('span', null, T(b.msgsTitle || ''))), list, el('i.cr3-hbar', { 'aria-hidden': 'true' }));
     (b.messages || []).forEach((m, i) => list.appendChild(msgRow(m, i, { static: true })));
     node.appendChild(root);
     return {
