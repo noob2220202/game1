@@ -78,21 +78,19 @@ const WANT_CB = Object.assign({ A: EP1 === 'done', A1: EP1 === 'done' },
   if (NAMES) await ctx.addInitScript((nm) => {
     let c; Object.defineProperty(window, 'CONFIG', { configurable: true, get() { return c; }, set(v) { c = v; if (v && typeof v === 'object') Object.assign(v, nm); } });
   }, NAMES);
-  // navigator.vibrate spy (ARCH §10 audio: only [400,200,400] and [80]) — installed before any page script
+  // navigator.vibrate spy (ARCH §10 audio: only [400,200,400] and [80]) and the card log — installed before any page script.
+  // The logs live on the Node side: the hook's reload to the title must not lose them, and sessionStorage did NOT survive that reload
+  // reliably in every Chromium build (cb.A/B/D and the ring-vibration checks then read an empty log). Same data, same checks.
+  const QA = { cards: [], vib: [] };
+  await ctx.exposeBinding('__qaPush', (src, kind, v) => { if (kind === 'card') { if (!QA.cards.includes(v)) QA.cards.push(v); } else if (kind === 'vib') QA.vib.push(v); });
   await ctx.addInitScript(() => {
-    try { window.__vib = JSON.parse(sessionStorage.getItem('__qaVib') || '[]'); } catch (e) { window.__vib = []; }   // survives the hook reload
+    const push = (k, v) => { try { window.__qaPush(k, v); } catch (e) {} };
     const nav = navigator, orig = typeof nav.vibrate === 'function' ? nav.vibrate.bind(nav) : null;
-    if (orig) nav.vibrate = function (p) { window.__vib.push(Array.isArray(p) ? p.slice() : p); try { sessionStorage.setItem('__qaVib', JSON.stringify(window.__vib)); } catch (e) {} return orig(p); };
-    // card log (full text from each card's aria-label) — callback lines are asserted from it; kept in sessionStorage so the
-    // hook's reload to the title does not lose it
-    try { window.__cards = JSON.parse(sessionStorage.getItem('__qaCards') || '[]'); } catch (e) { window.__cards = []; }
-    const seenT = new Set(window.__cards);
+    if (orig) nav.vibrate = function (p) { push('vib', Array.isArray(p) ? p.slice() : p); return orig(p); };
+    // card log (full text from each card's aria-label) — callback lines are asserted from it
+    const seenT = new Set();
     setInterval(() => {
-      try {
-        let add = false;
-        document.querySelectorAll('.c3-cbox[aria-label], .fl3-fcard [aria-label]').forEach((b) => { const t = b.getAttribute('aria-label'); if (t && !seenT.has(t)) { seenT.add(t); window.__cards.push(t); add = true; } });
-        if (add) sessionStorage.setItem('__qaCards', JSON.stringify(window.__cards));
-      } catch (e) {}
+      try { document.querySelectorAll('.c3-cbox[aria-label], .fl3-fcard [aria-label]').forEach((b) => { const t = b.getAttribute('aria-label'); if (t && !seenT.has(t)) { seenT.add(t); push('card', t); } }); } catch (e) {}
     }, 150);
   });
   const page = await ctx.newPage();
@@ -719,7 +717,7 @@ const WANT_CB = Object.assign({ A: EP1 === 'done', A1: EP1 === 'done' },
       const momTaps = await ev(() => G.state.vars.momTaps | 0);
       check('vars.momTaps ≥ 3', momTaps >= 3, momTaps);
       // callback lines on screen (§9.4 — the card log keeps every card's full text)
-      const log2 = await ev(() => window.__cards || []);
+      const log2 = QA.cards.slice();
       const seen = (s) => log2.some((x) => x.indexOf(s) >= 0);
       const cbE = endSnap.cb || {};
       check('cb.A: M0 first line ' + (cbE.A ? 'A' : 'neutral'), cbE.A ? seen('그날 이후로 이 시간엔 전화 안 해요') && !seen('나는 이 시간에 늘 깨요') : seen('나는 이 시간에 늘 깨요') && !seen('그날 이후로 이 시간엔'));
@@ -743,13 +741,13 @@ const WANT_CB = Object.assign({ A: EP1 === 'done', A1: EP1 === 'done' },
       const cb = await ev(() => G.state.cb);
       if (EP1 === 'done') check('cb.A = A1 = true (ep1 momRead)', cb.A === true && cb.A1 === true, cb);
       if (SERIES === 'S5') check('cb S5 (B yes · C · D · ¬E)', cb.B === 'yes' && cb.C === true && cb.D === true && cb.E === false, cb);
-      const log3 = await ev(() => window.__cards || []);
+      const log3 = QA.cards.slice();
       const cbF = await ev(() => G.state.cb);
       check('cb.C: tail line iff C', log3.some((x) => x.indexOf('그 폰 아직 갖고 있어요?') >= 0) === !!cbF.C, { C: cbF.C });
       if (EP2 !== 'none') { const e2 = series.eps['2']; check('eps.2 kept done/canon after the ep3 writes', e2 && e2.st === 'done' && e2.canon === true, e2); }
       if (!SERIES) check('series last = 3', series.last === 3, series.last);
       try { fs.writeFileSync(path.join(OUT, 'cards.txt'), log3.join('\n'), 'utf8'); } catch (e) {}
-      const vib = await ev(() => window.__vib || []);
+      const vib = QA.vib.slice();
       check('navigator.vibrate only [400,200,400] · [80]', vib.every((p) => (Array.isArray(p) ? ['400,200,400', '80'].includes(p.join(',')) : p === 80)), vib);
       check('03:33 ring vibrated exactly once [400,200,400]', vib.filter((p) => Array.isArray(p) && p.join(',') === '400,200,400').length === 1, vib);
       const bud = await ev(() => (window.haru && haru.budget ? haru.budget() : null));
@@ -767,7 +765,7 @@ const WANT_CB = Object.assign({ A: EP1 === 'done', A1: EP1 === 'done' },
     failure = e.message.split('\n')[0];
   }
 
-  const vibAll = await ev(() => window.__vib || []).catch(() => null);
+  const vibAll = QA.vib.slice();
   log('vibrate calls', JSON.stringify(vibAll));
   log('ERRORS (' + errors.length + ')');
   errors.forEach((e) => log('  ' + e));
