@@ -16,10 +16,11 @@ function serve() {
 (async () => {
   const srv = await serve();
   const HTTP = 'http://127.0.0.1:' + srv.address().port;
-  const FILE = 'file:///' + ROOT.replace(/\\/g, '/');
+  const FILE = require('url').pathToFileURL(ROOT).href;
   const browser = await chromium.launch({ headless: true });
   async function newPage(label, opts) {
     const ctx = await browser.newContext({ ...devices['iPhone 13'] });
+    await require('./_cdn_stub')(ctx);   // QA_CDN_STUB=1 only (see _cdn_stub.js)
     if (opts && opts.time) await ctx.clock.setFixedTime(opts.time);
     const page = await ctx.newPage();
     page.on('pageerror', (e) => errs.push(label + ' PAGEERROR ' + e.message.slice(0, 300)));

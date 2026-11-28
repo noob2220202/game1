@@ -1,0 +1,116 @@
+/* ep3 screen inventory — groups of steps; every step ends with one or more shots (default: one shot named group.step). */
+'use strict';
+
+const first = async (H, prefix) => H.ev((p) => { const e = document.querySelector(`[data-qa^="${p}"]`); return e ? e.getAttribute('data-qa') : null; }, prefix);
+const tapFirst = async (H, prefix, after) => { const q = await first(H, prefix); if (!q) throw new Error('none ' + prefix); await H.tap(q, { after: after == null ? 700 : after }); return q; };
+const scrollApp = (H, dy) => H.ev((dy) => { const b = [...document.querySelectorAll('#app-stack .sv-body, #app-stack .md2-scroll, #app-stack [class*="body"]')].filter((e) => e.scrollHeight > e.clientHeight + 4).pop(); if (b) b.scrollTop += dy; return !!b; }, dy);
+
+exports.groups = [
+  /* ---------------- outside the phone ---------------- */
+  { id: 'flow', query: '', steps: [
+    { name: 'title', run: async (H, shot) => { await H.waitFor('title.start'); await H.sleep(1200); await shot(); } },
+    { name: 'warn', run: async (H, shot) => { await H.tap('title.start', { after: 1400 }); await H.waitFor('warn.ok'); await shot(); } },
+    { name: 'ear', run: async (H, shot) => { await H.tap('warn.ok', { after: 1500 }); await H.waitFor('ear.ok'); await shot('before'); await H.tap('ear.ok', { after: 1500 }); await shot('heard'); } },
+    { name: 'm0', run: async (H, shot) => { await H.tap('ear.start', { after: 3500 }); await H.tapIf('recap.skip', 800, 1200); await H.waitFor('room.eye', 20000); await H.sleep(2500); await shot('view1'); await H.page.keyboard.press('ArrowLeft'); await H.sleep(1800); await shot('view2'); await H.page.keyboard.press('ArrowRight'); await H.page.keyboard.press('ArrowRight'); await H.sleep(1800); await shot('view3'); } },
+    { name: 'pause', run: async (H, shot) => { await H.tap('pause.btn', { after: 1000 }); await shot(); await H.tapIf('pause.resume', 800, 600); } },
+  ] },
+  { id: 'ring', query: 'jump=M0', steps: [
+    { name: 'ring', run: async (H, shot) => {
+      await H.ev(() => window.haru.time('03:32')); await H.ev(() => window.haru.time(6));
+      await H.waitFlag('callRing', 90000); await H.ev(() => window.haru.time(1)); await H.sleep(2200); await shot('ring');
+    } },
+  ] },
+  { id: 'lock', query: 'jump=M1', steps: [
+    { name: 'lock', run: async (H, shot) => { await H.cards(20000); await H.waitFor('lock.surface', 15000); await H.sleep(1200); await shot(); } },
+  ] },
+
+  /* ---------------- easy-mode phone (mom's) ---------------- */
+  { id: 'easy', query: 'jump=gotPhone', setup: async (H) => { await H.cards(15000); await H.waitFor('easy.home', 15000); await H.sleep(800); }, steps: [
+    { name: 'home', run: async (H, shot) => { await shot(); } },
+    { name: 'qs', run: async (H, shot) => { await H.ev(() => { const s = document.getElementById('statusbar'); if (s) s.click(); }); await H.sleep(900); await shot(); await H.page.keyboard.press('Escape'); await H.sleep(500); } },
+    { name: 'phone_pad', run: async (H, shot) => { await H.home(); await H.tap('easy.tile:phone', { after: 1000 }); await shot(); await H.tapIf('easy.key:1', 800, 200); await H.tapIf('easy.key:2', 800, 200); await H.tapIf('easy.key:3', 800, 200); await shot('typing'); } },
+    { name: 'phone_recent', run: async (H, shot) => { await H.tap('easy.phone.tab:recent', { after: 900 }); await shot(); } },
+    { name: 'phone_contacts', run: async (H, shot) => { await H.tap('easy.phone.tab:contacts', { after: 900 }); await shot(); } },
+    { name: 'contact', run: async (H, shot) => { await tapFirst(H, 'easy.contact:'); await shot(); } },
+    { name: 'sms', run: async (H, shot) => { await H.tap('easy.sms', { after: 1200 }); await shot(); } },
+    { name: 'recent_sheet', run: async (H, shot) => { await H.home(); await H.tap('easy.tile:phone', { after: 900 }); await H.tap('easy.phone.tab:recent', { after: 800 }); await tapFirst(H, 'easy.recent.row:'); await shot(); await H.tapIf('easy.sheet.call', 500, 0); } },
+    { name: 'talk', run: async (H, shot) => { await H.home(); await H.tap('easy.tile:talk', { after: 1200 }); await shot(); } },
+    { name: 'talk_thread', run: async (H, shot) => { await tapFirst(H, 'talk.thread:', 1400); await shot(); } },
+    { name: 'gallery', run: async (H, shot) => { await H.home(); await H.tap('easy.tile:gallery', { after: 1400 }); await shot(); } },
+    { name: 'moim', run: async (H, shot) => { await H.home(); await H.tap('easy.tile:moim', { after: 1400 }); await shot(); } },
+    { name: 'camera', run: async (H, shot) => { await H.home(); await H.tap('easy.tile:camera', { after: 1800 }); await shot(); } },
+    { name: 'settings', run: async (H, shot) => { await H.home(); await H.tap('easy.tile:settings', { after: 1200 }); await shot(); } },
+    { name: 'calendar', run: async (H, shot) => { await H.home(); await H.tap('easy.date', { after: 1400 }); await shot(); } },
+  ] },
+
+  /* ---------------- the player's standard phone (after M2: easy mode off) ---------------- */
+  { id: 'std', query: 'jump=M2', setup: async (H) => { await H.cards(15000); await H.sleep(1500); await H.home(); }, steps: [
+    { name: 'home', run: async (H, shot) => { await H.home(); await shot(); } },
+    { name: 'folder', run: async (H, shot) => { await H.tap('home.folder', { after: 900 }); await shot(); await H.tapIf('home.folder.close', 800, 600); } },
+    { name: 'qs', run: async (H, shot) => { await H.ev(() => { const s = document.getElementById('statusbar'); if (s) s.click(); }); await H.sleep(900); await shot(); await H.page.keyboard.press('Escape'); await H.sleep(500); } },
+    { name: 'phone_pad', run: async (H, shot) => { await H.app('phone'); await shot(); } },
+    { name: 'phone_recent', run: async (H, shot) => { await H.tap('phone.tab:recent', { after: 900 }); await shot(); } },
+    { name: 'phone_contacts', run: async (H, shot) => { await H.tap('phone.tab:contacts', { after: 900 }); await shot(); } },
+    { name: 'phone_menu', run: async (H, shot) => { await H.tap('phone.menu', { after: 800 }); await shot(); } },
+    { name: 'rec_list', run: async (H, shot) => { await H.tap('phone.menu.rec', { after: 1100 }); await shot(); } },
+    { name: 'rec_player', run: async (H, shot) => { await H.tap('rec.item:sea0333', { after: 1300 }); await shot(); } },
+    { name: 'rec_more', run: async (H, shot) => { await H.tap('rec.more', { after: 800 }); await shot(); } },
+    { name: 'rec_text', run: async (H, shot) => { await H.tap('rec.more.text', { after: 1400 }); await shot(); } },
+    { name: 'blocked_calls', run: async (H, shot) => { await H.home(); await H.app('phone'); await H.tap('phone.menu', { after: 700 }); await H.tap('phone.menu.block', { after: 1100 }); await shot('menu'); await H.tap('block.calls', { after: 1100 }); await shot(); } },
+    { name: 'blocked_msgs', run: async (H, shot) => { await H.back(); await H.tapIf('block.msgs', 1500, 1100); await shot(); } },
+    { name: 'sms_list', run: async (H, shot) => { await H.app('sms'); await shot(); } },
+    { name: 'sms_thread', run: async (H, shot) => { await H.tap('sms.thread:kang', { after: 1200 }); await shot(); } },
+    { name: 'talk_list', run: async (H, shot) => { await H.app('talk'); await shot(); } },
+    { name: 'talk_sea', run: async (H, shot) => { await H.tap('talk.thread:sea', { after: 1400 }); await shot(); } },
+    { name: 'talk_jimin', run: async (H, shot) => { await H.back(); await H.tap('talk.thread:jimin', { after: 1400 }); await shot(); } },
+    { name: 'moim', run: async (H, shot) => { await H.app('moim'); await shot(); } },
+    { name: 'gallery', run: async (H, shot) => { await H.app('gallery'); await shot(); } },
+    { name: 'gallery_albums', run: async (H, shot) => { await H.tap('gallery.tab:albums', { after: 900 }); await shot(); } },
+    { name: 'gallery_shared', run: async (H, shot) => { await H.tap('gallery.album:shared', { after: 1200 }); await shot(); } },
+    { name: 'gallery_members', run: async (H, shot) => { await H.tap('gallery.more', { after: 800 }); await H.tapIf('gallery.members', 1500, 1000); await shot(); } },
+    { name: 'viewer', run: async (H, shot) => { await H.back(); await H.tapIf('gallery.photo:1130', 1500, 1300); await shot(); await H.tapIf('viewer.info', 1500, 1000); await shot('info'); } },
+    { name: 'settings', run: async (H, shot) => { await H.app('settings'); await shot(); } },
+    { name: 'settings_display', run: async (H, shot) => { await H.tap('settings.row:display', { after: 900 }); await shot(); await H.tapIf('settings.row:display.easy', 1500, 900); await shot('easy'); } },
+    { name: 'settings_notif', run: async (H, shot) => { await H.home(); await H.app('settings'); await H.tap('settings.row:notif', { after: 900 }); await shot(); await H.tapIf('settings.row:dnd', 1500, 900); await shot('dnd'); } },
+    { name: 'calendar', run: async (H, shot) => { await H.app('calendar'); await shot(); } },
+    { name: 'clock', run: async (H, shot) => { await H.app('clock'); await shot(); } },
+    { name: 'mail', run: async (H, shot) => { await H.home(); await H.tap('home.folder', { after: 900 }); await H.tap('home.app:mail', { after: 1200 }); await shot(); } },
+    { name: 'browser', run: async (H, shot) => { await H.home(); await H.tap('home.folder', { after: 900 }); await H.tap('home.app:browser', { after: 1200 }); await shot(); } },
+    { name: 'memo', run: async (H, shot) => { await H.home(); await H.tap('home.folder', { after: 900 }); await H.tap('home.app:memo', { after: 1200 }); await shot(); } },
+    { name: 'voicerec', run: async (H, shot) => { await H.home(); await H.tap('home.folder', { after: 900 }); await H.tap('home.app:voicerec', { after: 1200 }); await shot(); } },
+    { name: 'files', run: async (H, shot) => { await H.home(); await H.tap('home.folder', { after: 900 }); await H.tap('home.app:files', { after: 1200 }); await shot(); } },
+    { name: 'weather', run: async (H, shot) => { await H.home(); await H.tap('home.folder', { after: 900 }); await H.tap('home.app:weather', { after: 1200 }); await shot(); } },
+    { name: 'camera', run: async (H, shot) => { await H.app('camera'); await H.sleep(1500); await shot(); } },
+    { name: 'notebook', run: async (H, shot) => { await H.home(); await H.tap('nb.fab', { after: 900 }); await shot(); await H.tapIf('nb.close', 800, 500); } },
+  ] },
+
+  /* ---------------- the ending side: tail cards, chips, 06:00, credits, check card, hook ---------------- */
+  { id: 'late', query: 'jump=END', steps: [
+    { name: 'tail', run: async (H, shot) => {
+      const seen = {}; const t0 = Date.now();
+      const kinds = async () => H.ev(() => ({
+        card: !!document.querySelector('[data-qa="card"]'), chips: !!document.querySelector('[data-qa^="chip.opt:"]'), endNext: !!document.querySelector('[data-qa="end.next"]'),
+        credits: !!document.querySelector('[data-qa="credits.skip"]'), check: !!document.querySelector('[data-qa="check.continue"]'), hook: !!document.querySelector('[data-qa="hook.home"]'),
+        easyHome: !!document.querySelector('[data-qa="easy.home"]') }));
+      await H.ev(() => window.haru.time(10));
+      while (Date.now() - t0 < 150000) {
+        const k = await kinds();
+        if (k.hook) { if (!seen.hook) { seen.hook = 1; await H.sleep(1500); await shot('hook'); } break; }
+        if (k.check) { if (!seen.check) { seen.check = 1; await H.sleep(900); await shot('check'); } await H.tapIf('check.continue', 1500, 800); continue; }
+        if (k.credits) { if (!seen.credits) { seen.credits = 1; await H.sleep(2500); await shot('credits'); } await H.tapIf('credits.skip', 1500, 800); continue; }
+        if (k.endNext) { if (!seen.endNext) { seen.endNext = 1; await H.sleep(1200); await shot('0600'); } await H.tapIf('end.next', 1500, 800); continue; }
+        if (k.chips) {
+          const q = await first(H, 'chip.opt:');
+          if (q && !seen['chip:' + q]) { seen['chip:' + q] = 1; await H.sleep(700); await shot('chip-' + q.replace(/[^a-z0-9]/gi, '')); }
+          if (q) await H.tapIf(q, 1500, 500); await H.tapIf('chip.send', 1500, 800); continue;
+        }
+        if (k.card) { const n = Object.keys(seen).filter((x) => /^card/.test(x)).length; if (n < 3) { seen['card' + n] = 1; await H.sleep(2200); await shot('card' + n); } await H.tapIf('card.next', 800, 350); continue; }
+        await H.sleep(500);
+      }
+      await H.ev(() => window.haru.time(1));
+    } },
+  ] },
+  { id: 'hook', query: 'jump=HOOK', steps: [
+    { name: 'hook', run: async (H, shot) => { await H.sleep(4000); await shot('a'); await H.sleep(5000); await shot('b'); } },
+  ] },
+];

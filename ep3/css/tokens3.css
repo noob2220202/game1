@@ -1,0 +1,30 @@
+/* =========================================================
+ * ep3/css/tokens3.css — shared design tokens for the ep3 polish layers ("golden hour": warm amber lamp light, cream paper,
+ * dark brown wood). Loaded before every other ep3 stylesheet. Tokens only — no rule here styles an element.
+ * Rules of the house: depth = a hairline + one soft shadow (never a heavy drop shadow) · glass = warm translucent cream ·
+ * radius steps 12 / 18 / 24 / 30 · motion = opacity / transform only, 0.18–0.4 s, ease-out (prefers-reduced-motion respected) ·
+ * no pure white on cream, no pure black on dark (ink is #1d1a16, night is #0d0b09) · text sizes always × var(--ts).
+ * ========================================================= */
+:root {
+  /* amber ramp (lamp light) */
+  --e3-amber-50: #fff8ec; --e3-amber-100: #fbeed6; --e3-amber-200: #f3dcb4; --e3-amber-300: #e7c99a; --e3-amber-400: #d9a873;
+  --e3-amber-500: #c48a52; --e3-amber-600: #a56a37;
+  /* wood / brown (buttons, shells) */
+  --e3-brown-500: #946645; --e3-brown-600: #7a5236; --e3-brown-700: #5a3d29; --e3-brown-800: #3a2a1e; --e3-brown-900: #241a12;
+  /* paper + ink (easy phone, light surfaces) */
+  --e3-cream: #f4efe6; --e3-paper: #fbf8f3; --e3-paper-2: #fffaf2; --e3-sand: #efe7da; --e3-sand-2: #e2d6c3;
+  --e3-ink: #1d1a16; --e3-ink-2: #4a4036; --e3-ink-3: #6f665b; --e3-ink-4: #9a9087; --e3-line: rgba(60, 45, 25, .10); --e3-line-2: rgba(60, 45, 25, .16);
+  /* night (dark surfaces) */
+  --e3-night: #0d0b09; --e3-night-2: #16120f; --e3-night-3: #221b15; --e3-night-line: rgba(255, 236, 205, .10);
+  /* signal colours (phone semantics — never used for hints) */
+  --e3-call: #2fb75b; --e3-call-d: #25984a; --e3-blue: #3478f6; --e3-red: #d93a2f; --e3-sage: #2e7d4f;
+  /* depth */
+  --e3-sh-1: 0 1px 0 rgba(90, 70, 40, .06), 0 3px 10px rgba(90, 70, 40, .08);
+  --e3-sh-2: 0 1px 0 rgba(90, 70, 40, .05), 0 8px 24px rgba(90, 70, 40, .14);
+  --e3-sh-3: 0 18px 48px rgba(50, 32, 16, .30);
+  --e3-sh-inset: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -1px 0 rgba(90, 70, 40, .06);
+  --e3-glass: rgba(255, 250, 242, .72); --e3-glass-edge: rgba(255, 255, 255, .6);
+  /* shape + motion */
+  --e3-r-sm: 12px; --e3-r-md: 18px; --e3-r-lg: 24px; --e3-r-xl: 30px;
+  --e3-ease: cubic-bezier(.2, .8, .2, 1); --e3-spring: cubic-bezier(.2, 1.1, .3, 1);
+}

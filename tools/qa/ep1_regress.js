@@ -92,6 +92,7 @@ async function run(browser, base, httpOrigin) {
   const note = (...a) => { notes.push(a.join(' ')); log('  • ' + a.join(' ')); };
 
   const ctx = await browser.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul' });
+  await require('./_cdn_stub')(ctx);   // QA_CDN_STUB=1 only (see _cdn_stub.js)
   // every text that reaches the DOM (parser, scripts, toasts) is tested against BANNED; hits → window.__qaBanned
   await ctx.addInitScript((pats) => {
     const RX = pats.map((p) => new RegExp(p));
@@ -168,7 +169,7 @@ async function run(browser, base, httpOrigin) {
     await sleep(700);
   };
 
-  const URL1 = base === 'file' ? 'file:///' + path.join(ROOT, 'ep1.html').replace(/\\/g, '/') : httpOrigin + '/ep1.html';
+  const URL1 = base === 'file' ? require('url').pathToFileURL(path.join(ROOT, 'ep1.html')).href : httpOrigin + '/ep1.html';
   // R1–R6 come as one set: --expect=retcon|live fixes the expectation; auto takes it from the first seed read (R6 =
   // q_redev, at boot) and every later seed must match it — a partial retcon leak fails instead of being followed.
   let retcon = EXPECT === 'retcon' ? true : EXPECT === 'live' ? false : null;

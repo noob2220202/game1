@@ -36,7 +36,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.resolve(ARG.out && ARG.out !== true ? String(ARG.out) : path.join(ROOT, 'work', 'qa', 'appmode'));
 fs.mkdirSync(OUT, { recursive: true });
 const ONLY = (ARG.only ? String(ARG.only) : 'a,b,c,d').toLowerCase().split(',');
-const URL1 = 'file:///' + path.join(ROOT, 'ep1.html').split(path.sep).join('/');
+const URL1 = require('url').pathToFileURL(path.join(ROOT, 'ep1.html')).href;
 const CENTRE_TOL = 4;
 const T_START = Date.now();
 const log = (...a) => console.log(('[' + ((Date.now() - T_START) / 1000).toFixed(1) + 's]').padEnd(9), ...a);
@@ -50,6 +50,7 @@ const END_SAVE = JSON.stringify({ v: 1, flags: { introDone: 1, M1: 1, END: 1 }, 
 async function run(browser, label, opts, fn) {
   log('▶ ' + label);
   const ctx = await browser.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul', ...(opts.ua ? { userAgent: opts.ua } : {}) });
+  await require('./_cdn_stub')(ctx);   // QA_CDN_STUB=1 only (see _cdn_stub.js)
   if (opts.save) await ctx.addInitScript((v) => { try { if (!sessionStorage.getItem('qa.seeded')) { sessionStorage.setItem('qa.seeded', '1'); localStorage.setItem('haru-escape.save.v1', v); } } catch (e) {} }, opts.save);
   const page = await ctx.newPage();
   const errors = [];

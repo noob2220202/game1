@@ -25,7 +25,7 @@ const { chromium, devices } = (() => { try { return require('playwright'); } cat
 
 const ARG = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--([^=]+)(?:=(.*))?$/.exec(a); return m ? [m[1], m[2] === undefined ? true : m[2]] : [a, true]; }));
 const ROOT = path.resolve(__dirname, '..', '..');
-const BASE = 'file:///' + path.join(ROOT, 'ep2', 'index.html').replace(/\\/g, '/') + '?debug=1';
+const BASE = require('url').pathToFileURL(path.join(ROOT, 'ep2', 'index.html')).href + '?debug=1';
 const OUT = path.join(ROOT, 'work', 'shots', 'branches');
 fs.mkdirSync(OUT, { recursive: true });
 const ONLY = (ARG.only ? String(ARG.only) : 'A,B,C,D,E,F,G,H').split(',');
@@ -34,6 +34,7 @@ const log = (...a) => console.log(('[' + ((Date.now() - T0) / 1000).toFixed(1) +
 
 async function scenario(browser, id, fn) {
   const ctx = await browser.newContext({ ...devices['iPhone 13'] });
+  await require('./_cdn_stub')(ctx);   // QA_CDN_STUB=1 only (see _cdn_stub.js)
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push('PAGEERROR ' + (e.stack || e.message).slice(0, 600)));

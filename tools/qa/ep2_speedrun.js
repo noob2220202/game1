@@ -18,7 +18,7 @@ const fs = require('fs');
 
 const ARG = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--([^=]+)(?:=(.*))?$/.exec(a); return m ? [m[1], m[2] === undefined ? true : m[2]] : [a, true]; }));
 const ROOT = path.resolve(__dirname, '..', '..');
-const URL = 'file:///' + path.join(ROOT, 'ep2', 'index.html').replace(/\\/g, '/') + '?debug=1';
+const URL = require('url').pathToFileURL(path.join(ROOT, 'ep2', 'index.html')).href + '?debug=1';
 const EP1 = ARG.ep1 || 'none';
 const NAME = ARG.name || (EP1 === 'done' ? 'ep1done' : 'fresh');
 const OUT = path.join(ROOT, 'work', 'shots', 'speedrun', NAME);
@@ -43,6 +43,7 @@ function ep1Save() {
 (async () => {
   const browser = await chromium.launch({ headless: !ARG.headed });
   const ctx = await browser.newContext({ ...devices['iPhone 13'] });
+  await require('./_cdn_stub')(ctx);   // QA_CDN_STUB=1 only (see _cdn_stub.js)
   const page = await ctx.newPage();
   /* --names: QA names (§10 F) — PLAYER_NAME '테스트이름가', MAKER_NAME '만든사람나'; the end-of-run localStorage dump must contain neither */
   const NAMES = ARG.names ? { PLAYER_NAME: '테스트이름가', MAKER_NAME: '만든사람나' } : null;

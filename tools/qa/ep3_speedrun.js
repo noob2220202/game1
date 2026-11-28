@@ -31,10 +31,10 @@ const ARG = Object.fromEntries(process.argv.slice(2).map((a) => { const m = /^--
 const ROOT = path.resolve(__dirname, '..', '..');
 const EP1 = ARG.ep1 || 'none';
 const SERIES = ARG.series ? String(ARG.series) : '';
-const URL = 'file:///' + path.join(ROOT, 'ep3', 'index.html').replace(/\\/g, '/') + '?debug=1' + (SERIES ? '&series=' + SERIES : '');
+const URL = require('url').pathToFileURL(path.join(ROOT, 'ep3', 'index.html')).href + '?debug=1' + (SERIES ? '&series=' + SERIES : '');
 const EP2 = ARG.ep2 || 'none';
 if (!['none', 'done', 'done0'].includes(EP2) || !['none', 'done'].includes(EP1)) { console.error('bad --ep1 / --ep2'); process.exit(2); }
-const URL2 = 'file:///' + path.join(ROOT, 'ep2', 'index.html').replace(/\\/g, '/') + '?debug=1';
+const URL2 = require('url').pathToFileURL(path.join(ROOT, 'ep2', 'index.html')).href + '?debug=1';
 const NAME = ARG.name || (SERIES ? 'series_' + SERIES : 'ep1-' + EP1 + '_ep2-' + EP2);
 const OUT = path.join(ROOT, 'work', 'shots', 'ep3speed', NAME);
 try { fs.rmSync(OUT, { recursive: true, force: true }); } catch (e) {}   // no stale shots from an earlier run
@@ -73,6 +73,7 @@ const WANT_CB = Object.assign({ A: EP1 === 'done', A1: EP1 === 'done' },
 (async () => {
   const browser = await chromium.launch({ headless: !ARG.headed });
   const ctx = await browser.newContext({ ...devices['iPhone 13'] });
+  await require('./_cdn_stub')(ctx);   // QA_CDN_STUB=1 only (see _cdn_stub.js)
   const NAMES = ARG.names ? { PLAYER_NAME: '테스트이름가', MAKER_NAME: '만든사람나' } : null;
   if (NAMES) await ctx.addInitScript((nm) => {
     let c; Object.defineProperty(window, 'CONFIG', { configurable: true, get() { return c; }, set(v) { c = v; if (v && typeof v === 'object') Object.assign(v, nm); } });

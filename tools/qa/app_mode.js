@@ -38,7 +38,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const EP = String(ARG.ep || '2');
 const ONLY = (ARG.only ? String(ARG.only) : 'a,b,c').toLowerCase().split(',');
 const BASELINE = ARG.baseline && ARG.baseline !== true ? path.resolve(String(ARG.baseline)) : null;
-const fileUrl = (root, rel) => 'file:///' + path.join(root, rel).split(path.sep).join('/');
+const fileUrl = (root, rel) => require('url').pathToFileURL(path.join(root, rel)).href;
 
 const T_START = Date.now();
 const log = (...a) => console.log(('[' + ((Date.now() - T_START) / 1000).toFixed(1) + 's]').padEnd(9), ...a);
@@ -111,6 +111,7 @@ if (!E) { console.error('unknown --ep=' + EP + ' (known: ' + Object.keys(EPS).jo
 async function run(browser, label, opts, fn) {
   log('▶ ' + label);
   const ctx = await browser.newContext({ ...devices['iPhone 13'] });
+  await require('./_cdn_stub')(ctx);   // QA_CDN_STUB=1 only (see _cdn_stub.js)
   if (opts.init) await ctx.addInitScript(opts.init.fn, opts.init.arg);
   const page = await ctx.newPage();
   await page.setViewportSize({ width: 390, height: 844 });
