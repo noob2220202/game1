@@ -1,7 +1,7 @@
 /* =========================================================
  * ep3/js/data/recordings.js — 통화 녹음 data (comms · DESIGN_EP3 §3.6 · §3.7 · §4.3.4 · §4.3.5 · §9.6 ② · ARCH_EP3 §6.10).
  * G.STORY.recordings = [rec…] newest first — the C3 list, the C4 player, the C5 transcript (to the letter).
- *   rec = { id, who, kind:'talk'|'cell', dir:'in'|'out', d:'YYYY-MM-DD', hm:'HH:MM', dur (s), buffer (G.audio.buffer id),
+ *   rec = { id, who, avatar? (asset key — display only: the row / player photo), kind:'talk'|'cell', dir:'in'|'out', d:'YYYY-MM-DD', hm:'HH:MM', dur (s), buffer (G.audio.buffer id),
  *           sub (player subtitle line — DESIGN 원문/⊕), detail? (세부 정보 rows — computed for plain ones), lines:[…] }
  *   line = { t (s), sp:'me'|'them'|null, text, low:true (whole line grey) | lowWord:'…' (the one grey word), end:true }
  * Speakers render '나' (me) / rec.who (them). `{N야}` is a G.T token (받침 → '○○아'). The grey colour is #9aa0a6.
@@ -13,7 +13,7 @@
   G.STORY = G.STORY || {};
 
   G.STORY.recordings = [
-    { id: 'sea0333', who: '세아 💛', kind: 'talk', dir: 'in', d: '2027-01-24', hm: '03:33', dur: 33, buffer: 'rec.sea0333', title: '세아 💛 · 보이스톡',
+    { id: 'sea0333', who: '세아 💛', avatar: 'avatar_sea', kind: 'talk', dir: 'in', d: '2027-01-24', hm: '03:33', dur: 33, buffer: 'rec.sea0333', title: '세아 💛 · 보이스톡',
       sub: '오늘 오전 3:33 · 0:33 · 톡 보이스톡', textHead: '세아 💛 · 보이스톡 · 0:33',
       detail: [['통화 상대', '세아 💛 (톡 보이스톡 · 수신)'], ['녹음 일시', '2027.01.24 (일) 오전 3:33:06'], ['길이', '0:33'], ['녹음 방식', '자동 녹음'], ['저장 위치', '이 휴대전화']],
       hum: [[8.6, 15.4], [22.6, 30.9]],
@@ -22,7 +22,7 @@
         { t: 8, sp: 'them', text: '[허밍]' }, { t: 16, sp: 'them', text: '[숨소리]' }, { t: 21, sp: 'them', text: '{N야}', low: true },
         { t: 22, sp: 'them', text: '[허밍]' }, { t: 30, sp: 'them', text: '[알 수 없음]', low: true }, { t: 31, sp: 'them', text: '[숨소리]' },
         { t: 33, sp: null, text: '통화 종료', end: true } ] },
-    { id: 'jimin0123', who: '지민이', kind: 'cell', dir: 'in', d: '2027-01-23', hm: '17:42', dur: 62, buffer: 'rec.plain.jimin0123',
+    { id: 'jimin0123', who: '지민이', avatar: 'avatar_jimin', kind: 'cell', dir: 'in', d: '2027-01-23', hm: '17:42', dur: 62, buffer: 'rec.plain.jimin0123',
       lines: [
         { t: 0, sp: 'them', text: '어머님, 저희 방금 대전역 내렸어요.' }, { t: 4, sp: 'me', text: '추운데 택시 타고 와.' },
         { t: 7, sp: 'them', text: '네. {N} 씨랑 같이 가요.' }, { t: 11, sp: 'me', text: '미역국 데워 놓을게.', lowWord: '데워' },
@@ -45,7 +45,7 @@
         { t: 150, sp: 'them', text: '콩이는 잘 있어요?' }, { t: 153, sp: 'me', text: '네. 아직도 현관에서 기다려요.' },
         { t: 192, sp: 'them', text: '그럼 주일에 또 전화할게요.' }, { t: 195, sp: 'me', text: '네, 들어가세요.' },
         { t: 200, sp: null, text: '통화 종료', end: true } ] },
-    { id: 'jimin0110', who: '지민이', kind: 'cell', dir: 'out', d: '2027-01-10', hm: '14:05', dur: 251, buffer: 'rec.plain.jimin0110',
+    { id: 'jimin0110', who: '지민이', avatar: 'avatar_jimin', kind: 'cell', dir: 'out', d: '2027-01-10', hm: '14:05', dur: 251, buffer: 'rec.plain.jimin0110',
       lines: [
         { t: 0, sp: 'me', text: '지민아, 바쁘니?' }, { t: 2, sp: 'them', text: '아니에요 어머님.' },
         { t: 4, sp: 'me', text: '24일이 세아 생일이야. 미역국 끓일 거야.' }, { t: 9, sp: 'me', text: '{N} 씨랑 같이 와 줄래?' },

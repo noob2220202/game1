@@ -158,4 +158,22 @@ exports.groups = [
   { id: 'hook', query: 'jump=HOOK', steps: [
     { name: 'hook', run: async (H, shot) => { await H.sleep(4000); await shot('a'); await H.sleep(5000); await shot('b'); } },
   ] },
+  /* ---------------- module ② callrec (통화 녹음 · 텍스트 변환 · 번호 차단) — every screen + the 06:10 hook cut via the title replay ---------------- */
+  { id: 'callrec', query: 'jump=M2', setup: async (H) => { await H.cards(15000); await H.sleep(1500); await H.home(); }, steps: [
+    { name: 'list', run: async (H, shot) => { await H.ev(() => G.callrec.open('rec.list')); await H.sleep(900); await shot(); } },
+    { name: 'player', run: async (H, shot) => { await H.tap('rec.item:sea0333', { after: 1200 }); await shot(); await H.tap('rec.play', { after: 2600 }); await shot('playing'); await H.tap('rec.play', { after: 500 }); } },
+    { name: 'list_playing', run: async (H, shot) => { await H.tap('rec.play', { after: 300 }); await H.back(); await H.sleep(700); await shot(); await H.ev(() => G.callrec.stop()); } },
+    { name: 'more', run: async (H, shot) => { await H.tap('rec.item:jimin0123', { after: 1100 }); await H.tap('rec.more', { after: 800 }); await shot(); await H.tap('rec.more.detail', { after: 900 }); await shot('detail'); await H.page.keyboard.press('Escape'); await H.sleep(500); await H.back(); } },
+    { name: 'text', run: async (H, shot) => { await H.tap('rec.item.more:sea0333', { after: 800 }); await H.tap('rec.more.text', { after: 900 }); await shot('loading'); await H.waitFor('rec.line:1', 20000); await H.sleep(900); await shot(); await H.tap('rec.line:5', { after: 1700 }); await shot('playing'); await H.tap('rec.mini.play', { after: 400 }); } },
+    { name: 'text_long', run: async (H, shot) => { await H.back(); await H.back(); await H.ev(() => G.callrec.open('rec.text', { id: 'kwon0121' })); await H.waitFor('rec.line:0', 20000); await H.sleep(800); await shot(); } },
+    { name: 'voice', run: async (H, shot) => { await H.home(); await H.ev(() => G.callrec.open('voice')); await H.sleep(900); await shot(); await H.tap('rec.voice.chip:plain', { after: 600 }); await shot('empty'); } },
+    { name: 'settings', run: async (H, shot) => { await H.home(); await H.ev(() => G.callrec.open('settings')); await H.sleep(900); await shot(); await H.tap('callrec.row:rec', { after: 900 }); await shot('rec'); await H.back(); await H.tap('callrec.row:spam', { after: 900 }); await shot('spam'); await H.back(); await H.tap('callrec.row:reject', { after: 900 }); await shot('reject'); await H.back(); await H.tap('callrec.row:ring', { after: 900 }); await shot('ring'); } },
+    { name: 'block', run: async (H, shot) => { await H.home(); await H.ev(() => G.callrec.open('block')); await H.sleep(900); await shot(); await H.tap('block.add', { after: 900 }); for (const d of ['0', '1', '0', '5']) await H.tap('block.pad.key:' + d, { after: 120 }); await shot('pad'); await H.tap('block.pad.ok', { after: 900 }); await shot('mine'); await H.tap('block.spam', { after: 900 }); await shot('spam'); await H.back(); } },
+    { name: 'calls', run: async (H, shot) => { await H.tap('block.calls', { after: 1000 }); await shot(); await H.tap('block.row:2', { after: 900 }); await shot('number'); await H.back(); } },
+    { name: 'msgs', run: async (H, shot) => { await H.back(); await H.tap('block.msgs', { after: 1000 }); await shot(); await H.tap('block.msg:0', { after: 900 }); await shot('msg'); } },
+    { name: 'hookcut', run: async (H, shot) => { await H.ev(() => { const n = document.createElement('div'); n.id = 'crhk'; n.style.cssText = 'position:fixed;left:20px;top:80px;width:240px;height:500px;z-index:9999;overflow:hidden;border-radius:18px;background:#000'; document.body.appendChild(n); const r = G.callrec.renderBlockedMsgs(n, { hook: true }); window.__crhk = r; }); await H.sleep(400); await shot('a'); await H.ev(() => window.__crhk.push()); await H.sleep(900); await shot('b'); await H.ev(() => document.getElementById('crhk').remove()); } },
+  ] },
+  { id: 'crhook', query: 'jump=HOOK', steps: [
+    { name: 'replay', run: async (H, shot) => { await H.sleep(2500); await H.tap('title.hookReplay', { after: 4300 }); await shot('a'); await H.sleep(1600); await shot('b'); } },
+  ] },
 ];
