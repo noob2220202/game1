@@ -294,7 +294,9 @@
   function buildView(id, o) {
     o = o || {};
     const readOnly = !!(listRow(id) && listRow(id).readOnly);
+    const hn = T(threadName(id));   // ep3 polish: the header carries the thread's initial avatar (same as its list row)
     const api = C().viewIn({ skin: 'sms', title: threadName(id), header: o.header, scr: o.header === false ? null : 'sms.' + id, qa: 'sms.room:' + id,
+      avatar: o.header !== false && C().avatar ? C().avatar({ name: hn, initial: Array.from(hn.replace(/^\[/, ''))[0] || '', bg: '#9aa7b8' }, 34) : null,
       dayLabel: (d) => dayLabel(d), big: !!o.big });
     const msgs = messages(id);
     api.setItems(msgs);
